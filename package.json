@@ -1,5 +1,5 @@
 {
-  "name": "deneme-parti",
+  "name": "telif-parti",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -51,5 +51,6 @@
     "deepmerge-ts": "8.0.2",
     "mysql2": "3.24.5",
     "minimatch": "11.0.1"
-  }
+  },
+  "license": "MIT"
 }

@@ -1,6 +1,6 @@
 {
   "preview": true,
-  "brand": "Deneme Parti",
+  "brand": "(Telif)-Parti",
   "ui": {
     "districtMap": "İlçe Başkanlıkları Haritası",
     "districtMapSelect": "Aktif ilçe başkanlığını haritadan seçin.",
@@ -12,18 +12,18 @@
     "archiveFirst": "İlk sayfaya dön",
     "archiveUnavailable": "İçerikler şu anda alınamıyor. Daha sonra tekrar deneyin.",
     "archiveInvalid": "Liste isteği veya başlangıç kaydı geçersiz. İlk sayfadan yeniden başlayın.",
-    "preview": "Deneme Parti",
+    "preview": "(Telif)-Parti",
     "skip": "İçeriğe geç",
     "social": "Sosyal Medya",
     "instagram": "Instagram",
     "follow": "Instagram’da görüntüle",
-    "socialEmpty": "@denemeparti",
+    "socialEmpty": "@telifparti",
     "socialNote": "Paylaşım akışı hesap bağlantısı tamamlandığında burada görünecek.",
     "pause": "Duraklat",
     "resume": "Devam et",
-    "heroLabel": "DENEME PARTİ",
-    "heroTitle": "Deneme Parti",
-    "heroBody": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+    "heroLabel": "(TELİF)-PARTİ",
+    "heroTitle": "(Telif)-Parti",
+    "heroBody": "(Telif)-Parti, kurgusal bir uygulama örneğidir.",
     "heroCta": "Gündemi incele",
     "highlights": "Deneme Haber",
     "allNews": "Tüm Haberler",
@@ -80,7 +80,7 @@
     "goHome": "Ana sayfaya dön",
     "doSearch": "Arama yap",
     "home": "Ana Sayfa",
-    "footerText": "Deneme Parti",
+    "footerText": "(Telif)-Parti",
     "joinLink": "Bize Katılın",
     "searchEmpty": "Aramak istediğiniz kelimeleri yazın.",
     "detailPreview": "Deneme Haber",
@@ -130,7 +130,7 @@
     "contactPhoneHint": "0 ile başlayan 11 rakam · 0555 222 78 43",
     "contactPhoneStart": "Telefon numarası 0 ile başlamalıdır.",
     "contactNotSent": "Gönderim tamamlanamadı.",
-    "homeSloganAlt": "Atatürk portresi, Deneme Parti amblemi ve “Kurtarıcı kendiniz olun” mesajını içeren slogan görseli",
+    "homeSloganAlt": "Atatürk portresi, (Telif)-Parti amblemi ve “Kurtarıcı kendiniz olun” mesajını içeren slogan görseli",
     "brandMotto": "Sen Ben Yok, BİZ VARIZ",
     "contactOfficeLabel": "Bizi Ziyaret Edin",
     "contactMapLink": "Haritada Aç",
@@ -140,7 +140,7 @@
     "contactEmailChecking": "E-posta alan adı kontrol ediliyor…",
     "homeAboutQuestion": "Biz kimiz,\nne için çalışıyoruz?",
     "homeAboutLead": "Bizi bir araya getiren değerleri ve Türkiye’nin geleceğine dair yaklaşımımızı tanıyın.",
-    "homeAboutCta": "Deneme Parti’yi Keşfedin",
+    "homeAboutCta": "(Telif)-Parti’yi Keşfedin",
     "heroPrevious": "Önceki manşet",
     "heroNext": "Sonraki manşet",
     "heroSlide": "Manşet",
@@ -231,129 +231,129 @@
   ],
   "pages": {
     "parti-hakkinda": {
-      "title": "Deneme Parti",
-      "intro": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "title": "(Telif)-Parti",
+      "intro": "(Telif)-Parti, kurgusal bir uygulama örneğidir.",
       "body": [
-        "Deneme Parti, kurgusal bir uygulama örneğidir."
+        "(Telif)-Parti, kurgusal bir uygulama örneğidir."
       ]
     },
     "iletisim": {
       "title": "İletişim",
-      "intro": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "intro": "(Telif)-Parti, kurgusal bir uygulama örneğidir.",
       "body": [
-        "Deneme Parti, kurgusal bir uygulama örneğidir."
+        "(Telif)-Parti, kurgusal bir uygulama örneğidir."
       ]
     },
     "katilin": {
       "title": "Bize Katılın",
-      "intro": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "intro": "(Telif)-Parti, kurgusal bir uygulama örneğidir.",
       "body": [
-        "Deneme Parti, kurgusal bir uygulama örneğidir."
+        "(Telif)-Parti, kurgusal bir uygulama örneğidir."
       ]
     },
     "uyelik": {
       "title": "Üyelik Başvurusu",
-      "intro": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "intro": "(Telif)-Parti, kurgusal bir uygulama örneğidir.",
       "body": [
-        "Deneme Parti, kurgusal bir uygulama örneğidir."
+        "(Telif)-Parti, kurgusal bir uygulama örneğidir."
       ]
     },
     "gonulluluk": {
       "title": "Gönüllü Ol",
-      "intro": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "intro": "(Telif)-Parti, kurgusal bir uygulama örneğidir.",
       "body": [
-        "Deneme Parti, kurgusal bir uygulama örneğidir."
+        "(Telif)-Parti, kurgusal bir uygulama örneğidir."
       ]
     },
     "politikalar": {
       "title": "Politikalar",
-      "intro": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "intro": "(Telif)-Parti, kurgusal bir uygulama örneğidir.",
       "body": [
-        "Deneme Parti, kurgusal bir uygulama örneğidir."
+        "(Telif)-Parti, kurgusal bir uygulama örneğidir."
       ]
     },
     "haberler": {
       "title": "Haberler",
-      "intro": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "intro": "(Telif)-Parti, kurgusal bir uygulama örneğidir.",
       "body": [
-        "Deneme Parti, kurgusal bir uygulama örneğidir."
+        "(Telif)-Parti, kurgusal bir uygulama örneğidir."
       ]
     },
     "gundem": {
       "title": "Gündem",
-      "intro": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "intro": "(Telif)-Parti, kurgusal bir uygulama örneğidir.",
       "body": [
-        "Deneme Parti, kurgusal bir uygulama örneğidir."
+        "(Telif)-Parti, kurgusal bir uygulama örneğidir."
       ]
     },
     "belgeler": {
       "title": "Belgeler",
-      "intro": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "intro": "(Telif)-Parti, kurgusal bir uygulama örneğidir.",
       "body": [
-        "Deneme Parti, kurgusal bir uygulama örneğidir."
+        "(Telif)-Parti, kurgusal bir uygulama örneğidir."
       ]
     },
     "teskilatlar": {
       "title": "İl ve İlçe Başkanlıkları",
-      "intro": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "intro": "(Telif)-Parti, kurgusal bir uygulama örneğidir.",
       "body": [
-        "Deneme Parti, kurgusal bir uygulama örneğidir."
+        "(Telif)-Parti, kurgusal bir uygulama örneğidir."
       ]
     },
     "myk": {
       "title": "Merkez Yürütme Kurulu (MYK)",
-      "intro": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "intro": "(Telif)-Parti, kurgusal bir uygulama örneğidir.",
       "body": [
-        "Deneme Parti, kurgusal bir uygulama örneğidir."
+        "(Telif)-Parti, kurgusal bir uygulama örneğidir."
       ]
     },
     "arama": {
       "title": "Arama",
-      "intro": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "intro": "(Telif)-Parti, kurgusal bir uygulama örneğidir.",
       "body": [
-        "Deneme Parti, kurgusal bir uygulama örneğidir."
+        "(Telif)-Parti, kurgusal bir uygulama örneğidir."
       ]
     },
     "genel-baskan": {
       "title": "Deneme İnsan",
-      "intro": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "intro": "(Telif)-Parti, kurgusal bir uygulama örneğidir.",
       "body": [
-        "Deneme Parti, kurgusal bir uygulama örneğidir."
+        "(Telif)-Parti, kurgusal bir uygulama örneğidir."
       ]
     },
     "makaleler": {
       "title": "Makaleler",
-      "intro": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "intro": "(Telif)-Parti, kurgusal bir uygulama örneğidir.",
       "body": [
-        "Deneme Parti, kurgusal bir uygulama örneğidir."
+        "(Telif)-Parti, kurgusal bir uygulama örneğidir."
       ]
     },
     "basinda-biz": {
       "title": "Basında Biz",
-      "intro": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "intro": "(Telif)-Parti, kurgusal bir uygulama örneğidir.",
       "body": [
-        "Deneme Parti, kurgusal bir uygulama örneğidir."
+        "(Telif)-Parti, kurgusal bir uygulama örneğidir."
       ]
     },
     "bagis": {
       "title": "Bağış",
-      "intro": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "intro": "(Telif)-Parti, kurgusal bir uygulama örneğidir.",
       "body": [
-        "Deneme Parti, kurgusal bir uygulama örneğidir."
+        "(Telif)-Parti, kurgusal bir uygulama örneğidir."
       ]
     },
     "parti-tuzugu": {
       "title": "Parti Tüzüğü",
-      "intro": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "intro": "(Telif)-Parti, kurgusal bir uygulama örneğidir.",
       "body": [
-        "Deneme Parti, kurgusal bir uygulama örneğidir."
+        "(Telif)-Parti, kurgusal bir uygulama örneğidir."
       ]
     },
     "parti-yolu": {
       "title": "Parti Programı",
-      "intro": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "intro": "(Telif)-Parti, kurgusal bir uygulama örneğidir.",
       "body": [
-        "Deneme Parti, kurgusal bir uygulama örneğidir."
+        "(Telif)-Parti, kurgusal bir uygulama örneğidir."
       ]
     }
   },
@@ -361,9 +361,9 @@
     {
       "slug": "deneme-kisi-01",
       "title": "Deneme İnsan",
-      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "summary": "(Telif)-Parti, kurgusal bir uygulama örneğidir.",
       "body": [
-        "Deneme Parti, kurgusal bir uygulama örneğidir."
+        "(Telif)-Parti, kurgusal bir uygulama örneğidir."
       ],
       "kind": "kisi",
       "category": "Kurucu Parti Yönetimi",
@@ -375,9 +375,9 @@
     {
       "slug": "deneme-kisi-02",
       "title": "Deneme İnsan",
-      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "summary": "(Telif)-Parti, kurgusal bir uygulama örneğidir.",
       "body": [
-        "Deneme Parti, kurgusal bir uygulama örneğidir."
+        "(Telif)-Parti, kurgusal bir uygulama örneğidir."
       ],
       "kind": "kisi",
       "category": "Kurucu Parti Yönetimi",
@@ -389,9 +389,9 @@
     {
       "slug": "deneme-kisi-03",
       "title": "Deneme İnsan",
-      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "summary": "(Telif)-Parti, kurgusal bir uygulama örneğidir.",
       "body": [
-        "Deneme Parti, kurgusal bir uygulama örneğidir."
+        "(Telif)-Parti, kurgusal bir uygulama örneğidir."
       ],
       "kind": "kisi",
       "category": "Kurucu Parti Yönetimi",
@@ -403,9 +403,9 @@
     {
       "slug": "deneme-kisi-04",
       "title": "Deneme İnsan",
-      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "summary": "(Telif)-Parti, kurgusal bir uygulama örneğidir.",
       "body": [
-        "Deneme Parti, kurgusal bir uygulama örneğidir."
+        "(Telif)-Parti, kurgusal bir uygulama örneğidir."
       ],
       "kind": "kisi",
       "category": "Kurucu Parti Yönetimi",
@@ -417,9 +417,9 @@
     {
       "slug": "deneme-kisi-05",
       "title": "Deneme İnsan",
-      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "summary": "(Telif)-Parti, kurgusal bir uygulama örneğidir.",
       "body": [
-        "Deneme Parti, kurgusal bir uygulama örneğidir."
+        "(Telif)-Parti, kurgusal bir uygulama örneğidir."
       ],
       "kind": "kisi",
       "category": "Kurucu Parti Yönetimi",
@@ -431,9 +431,9 @@
     {
       "slug": "deneme-kisi-06",
       "title": "Deneme İnsan",
-      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "summary": "(Telif)-Parti, kurgusal bir uygulama örneğidir.",
       "body": [
-        "Deneme Parti, kurgusal bir uygulama örneğidir."
+        "(Telif)-Parti, kurgusal bir uygulama örneğidir."
       ],
       "kind": "kisi",
       "category": "Kurucu Parti Yönetimi",
@@ -445,9 +445,9 @@
     {
       "slug": "deneme-kisi-07",
       "title": "Deneme İnsan",
-      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "summary": "(Telif)-Parti, kurgusal bir uygulama örneğidir.",
       "body": [
-        "Deneme Parti, kurgusal bir uygulama örneğidir."
+        "(Telif)-Parti, kurgusal bir uygulama örneğidir."
       ],
       "kind": "kisi",
       "category": "Kurucu Parti Yönetimi",
@@ -459,9 +459,9 @@
     {
       "slug": "deneme-kisi-08",
       "title": "Deneme İnsan",
-      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "summary": "(Telif)-Parti, kurgusal bir uygulama örneğidir.",
       "body": [
-        "Deneme Parti, kurgusal bir uygulama örneğidir."
+        "(Telif)-Parti, kurgusal bir uygulama örneğidir."
       ],
       "kind": "kisi",
       "category": "Kurucu Parti Yönetimi",
@@ -473,9 +473,9 @@
     {
       "slug": "deneme-kisi-09",
       "title": "Deneme İnsan",
-      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "summary": "(Telif)-Parti, kurgusal bir uygulama örneğidir.",
       "body": [
-        "Deneme Parti, kurgusal bir uygulama örneğidir."
+        "(Telif)-Parti, kurgusal bir uygulama örneğidir."
       ],
       "kind": "kisi",
       "category": "Kurucu Parti Yönetimi",
@@ -487,9 +487,9 @@
     {
       "slug": "deneme-kisi-10",
       "title": "Deneme İnsan",
-      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "summary": "(Telif)-Parti, kurgusal bir uygulama örneğidir.",
       "body": [
-        "Deneme Parti, kurgusal bir uygulama örneğidir."
+        "(Telif)-Parti, kurgusal bir uygulama örneğidir."
       ],
       "kind": "kisi",
       "category": "Kurucu Parti Yönetimi",
@@ -501,9 +501,9 @@
     {
       "slug": "deneme-kisi-11",
       "title": "Deneme İnsan",
-      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "summary": "(Telif)-Parti, kurgusal bir uygulama örneğidir.",
       "body": [
-        "Deneme Parti, kurgusal bir uygulama örneğidir."
+        "(Telif)-Parti, kurgusal bir uygulama örneğidir."
       ],
       "kind": "kisi",
       "category": "Kurucu Parti Yönetimi",
@@ -515,9 +515,9 @@
     {
       "slug": "deneme-kisi-12",
       "title": "Deneme İnsan",
-      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "summary": "(Telif)-Parti, kurgusal bir uygulama örneğidir.",
       "body": [
-        "Deneme Parti, kurgusal bir uygulama örneğidir."
+        "(Telif)-Parti, kurgusal bir uygulama örneğidir."
       ],
       "kind": "kisi",
       "category": "Kurucu Parti Yönetimi",
@@ -529,9 +529,9 @@
     {
       "slug": "deneme-kisi-13",
       "title": "Deneme İnsan",
-      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "summary": "(Telif)-Parti, kurgusal bir uygulama örneğidir.",
       "body": [
-        "Deneme Parti, kurgusal bir uygulama örneğidir."
+        "(Telif)-Parti, kurgusal bir uygulama örneğidir."
       ],
       "kind": "kisi",
       "category": "Kurucu Parti Yönetimi",
@@ -543,9 +543,9 @@
     {
       "slug": "deneme-haber-14",
       "title": "Deneme İçeriği 14",
-      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "summary": "(Telif)-Parti, kurgusal bir uygulama örneğidir.",
       "body": [
-        "Deneme Parti, kurgusal bir uygulama örneğidir."
+        "(Telif)-Parti, kurgusal bir uygulama örneğidir."
       ],
       "kind": "haber",
       "category": "Parti Haberleri",
@@ -557,9 +557,9 @@
     {
       "slug": "deneme-haber-15",
       "title": "Deneme İçeriği 15",
-      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "summary": "(Telif)-Parti, kurgusal bir uygulama örneğidir.",
       "body": [
-        "Deneme Parti, kurgusal bir uygulama örneğidir."
+        "(Telif)-Parti, kurgusal bir uygulama örneğidir."
       ],
       "kind": "haber",
       "category": "Parti Haberleri",
@@ -571,9 +571,9 @@
     {
       "slug": "deneme-haber-16",
       "title": "Deneme İçeriği 16",
-      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "summary": "(Telif)-Parti, kurgusal bir uygulama örneğidir.",
       "body": [
-        "Deneme Parti, kurgusal bir uygulama örneğidir."
+        "(Telif)-Parti, kurgusal bir uygulama örneğidir."
       ],
       "kind": "haber",
       "category": "Parti Haberleri",
@@ -585,9 +585,9 @@
     {
       "slug": "deneme-haber-17",
       "title": "Deneme İçeriği 17",
-      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "summary": "(Telif)-Parti, kurgusal bir uygulama örneğidir.",
       "body": [
-        "Deneme Parti, kurgusal bir uygulama örneğidir."
+        "(Telif)-Parti, kurgusal bir uygulama örneğidir."
       ],
       "kind": "haber",
       "category": "Parti Haberleri",
@@ -599,9 +599,9 @@
     {
       "slug": "deneme-haber-18",
       "title": "Deneme İçeriği 18",
-      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "summary": "(Telif)-Parti, kurgusal bir uygulama örneğidir.",
       "body": [
-        "Deneme Parti, kurgusal bir uygulama örneğidir."
+        "(Telif)-Parti, kurgusal bir uygulama örneğidir."
       ],
       "kind": "haber",
       "category": "Parti Haberleri",
@@ -613,9 +613,9 @@
     {
       "slug": "deneme-haber-19",
       "title": "Deneme İçeriği 19",
-      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "summary": "(Telif)-Parti, kurgusal bir uygulama örneğidir.",
       "body": [
-        "Deneme Parti, kurgusal bir uygulama örneğidir."
+        "(Telif)-Parti, kurgusal bir uygulama örneğidir."
       ],
       "kind": "haber",
       "category": "Parti Haberleri",
@@ -627,9 +627,9 @@
     {
       "slug": "deneme-haber-20",
       "title": "Deneme İçeriği 20",
-      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "summary": "(Telif)-Parti, kurgusal bir uygulama örneğidir.",
       "body": [
-        "Deneme Parti, kurgusal bir uygulama örneğidir."
+        "(Telif)-Parti, kurgusal bir uygulama örneğidir."
       ],
       "kind": "haber",
       "category": "Parti Haberleri",
@@ -641,9 +641,9 @@
     {
       "slug": "deneme-haber-21",
       "title": "Deneme İçeriği 21",
-      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "summary": "(Telif)-Parti, kurgusal bir uygulama örneğidir.",
       "body": [
-        "Deneme Parti, kurgusal bir uygulama örneğidir."
+        "(Telif)-Parti, kurgusal bir uygulama örneğidir."
       ],
       "kind": "haber",
       "category": "Parti Haberleri",
@@ -655,9 +655,9 @@
     {
       "slug": "deneme-haber-22",
       "title": "Deneme İçeriği 22",
-      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "summary": "(Telif)-Parti, kurgusal bir uygulama örneğidir.",
       "body": [
-        "Deneme Parti, kurgusal bir uygulama örneğidir."
+        "(Telif)-Parti, kurgusal bir uygulama örneğidir."
       ],
       "kind": "haber",
       "category": "Parti Haberleri",
@@ -669,9 +669,9 @@
     {
       "slug": "deneme-gundem-23",
       "title": "Deneme İçeriği 23",
-      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "summary": "(Telif)-Parti, kurgusal bir uygulama örneğidir.",
       "body": [
-        "Deneme Parti, kurgusal bir uygulama örneğidir."
+        "(Telif)-Parti, kurgusal bir uygulama örneğidir."
       ],
       "kind": "gundem",
       "category": "Gündem",
@@ -683,9 +683,9 @@
     {
       "slug": "deneme-gundem-24",
       "title": "Deneme İçeriği 24",
-      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "summary": "(Telif)-Parti, kurgusal bir uygulama örneğidir.",
       "body": [
-        "Deneme Parti, kurgusal bir uygulama örneğidir."
+        "(Telif)-Parti, kurgusal bir uygulama örneğidir."
       ],
       "kind": "gundem",
       "category": "Gündem",
@@ -697,9 +697,9 @@
     {
       "slug": "deneme-gundem-25",
       "title": "Deneme İçeriği 25",
-      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "summary": "(Telif)-Parti, kurgusal bir uygulama örneğidir.",
       "body": [
-        "Deneme Parti, kurgusal bir uygulama örneğidir."
+        "(Telif)-Parti, kurgusal bir uygulama örneğidir."
       ],
       "kind": "gundem",
       "category": "Gündem",
@@ -716,7 +716,7 @@
     "Diğer"
   ],
   "contact": {
-    "email": "iletisim@denemeparti.example",
+    "email": "iletisim@telifparti.example",
     "address": "Deneme Adresi",
     "offices": []
   },

@@ -16,7 +16,7 @@
   },
   "pages": {
     "about": {
-      "title": "Deneme Parti Hakkında",
+      "title": "(Telif)-Parti Hakkında",
       "intro": "Kurgusal uygulama örneği.",
       "blocks": [],
       "photo": {
@@ -210,7 +210,7 @@
   "stories": [],
   "contact": [],
   "settings": {
-    "brand": "Deneme Parti",
+    "brand": "(Telif)-Parti",
     "donationAccounts": [],
     "documentsEnabled": false,
     "social": []

@@ -11,4 +11,4 @@ export const socialPreviewPosts:FeedPost[]=socialPlatforms.flatMap(platform=>[1,
 })));
 export function latestSocialPosts(posts:FeedPost[],platform:SocialPlatform){return posts.filter(p=>p.platform===platform).sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt)).slice(0,4);}
 
-export const socialAccounts:Record<SocialPlatform,string>={instagram:"https://example.org/deneme-parti",twitter:"https://example.org/deneme-parti",facebook:"https://example.org/deneme-parti",youtube:"https://example.org/deneme-parti"};
+export const socialAccounts:Record<SocialPlatform,string>={instagram:"https://example.org/telif-parti",twitter:"https://example.org/telif-parti",facebook:"https://example.org/telif-parti",youtube:"https://example.org/telif-parti"};

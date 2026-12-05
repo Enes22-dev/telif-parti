@@ -162,7 +162,7 @@ body{background:#f1f2f4}.hero-overlay{background:linear-gradient(90deg,#00000085
 
 /* Approved red accents on the light identity. */
 .home-about{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(105deg,#fff 0%,#fff 54%,#fff3f5 100%);border-left-width:7px}
-.home-about:after{content:"";position:absolute;right:110px;top:50%;transform:translateY(-50%) rotate(-9deg);width:280px;height:280px;background:url('/images/deneme-logo.webp') center/contain no-repeat;opacity:.055;z-index:-1;pointer-events:none}
+.home-about:after{content:"";position:absolute;right:110px;top:50%;transform:translateY(-50%) rotate(-9deg);width:280px;height:280px;background:url('/images/telif-logo.webp') center/contain no-repeat;opacity:.055;z-index:-1;pointer-events:none}
 .home-about h2{color:var(--red)}.home-about .button{background:var(--red);border-color:var(--red);color:#fff}.home-about .button:hover{background:#a10c24;border-color:#a10c24;color:#fff}
 .content-card:not(.staff-static-card) .card-copy>.eyebrow{display:inline-block;background:var(--red);color:#fff;padding:4px 8px;font-size:9px;letter-spacing:.07em}
 .content-card:not(.staff-static-card){border-bottom-color:var(--red)}

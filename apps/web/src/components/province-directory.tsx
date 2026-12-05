@@ -25,7 +25,7 @@ export default function ProvinceDirectory({ directory, codes, ui, search }: {
   }
   function destination(code: string) {
     const province = provinces.find(item => item.code === code)!;
-    return state(code).ready ? `https://${province.slug}.denemeparti.example` : `/teskilatlar/${province.slug}`;
+    return state(code).ready ? `https://${province.slug}.telifparti.example` : `/teskilatlar/${province.slug}`;
   }
   const quickProvinceInfo=provinces.find(p=>p.code===quickProvince),quickDistricts=quickProvinceInfo?geographicDistricts(quickProvinceInfo.code):[],validDistrict=quickDistricts.find(d=>d.slug===quickDistrict),quickBase=quickProvinceInfo?destination(quickProvinceInfo.code):null;
   const quickHref=quickBase?(validDistrict?(quickBase.startsWith("https:")?quickBase+"/teskilatlar/"+quickProvinceInfo!.slug+"/"+validDistrict.slug:quickBase+"/"+validDistrict.slug):quickBase):null;

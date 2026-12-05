@@ -45,9 +45,9 @@ try{
  const bodySearch=await read('/arama?q='+encodeURIComponent('gövde keşif'));assert.equal(bodySearch.status,200);assert.match(bodySearch.body.toString(),/class="search-results"[\s\S]*href="\/parti-hakkinda"/);
  const hiddenSearch=await read('/arama?q=hidden-synthetic-id');assert.ok(!hiddenSearch.body.toString().includes('href="/parti-hakkinda"><small>'));
  const svg=mapHtml.match(/<svg[^>]*aria-label="İl Başkanlıkları Haritası"[^>]*>([\s\S]*?)<\/svg>/)?.[1];assert.ok(svg,'Province SVG rendered');assert.equal((svg.match(/<path /g)??[]).length,81);
- assert.match(svg,/<a[^>]*href="https:\/\/adana\.denemeparti\.org\.tr"[^>]*data-code="01"[^>]*data-status="active"/);
+ assert.match(svg,/<a[^>]*href="https:\/\/adana\.telifparti\.org\.tr"[^>]*data-code="01"[^>]*data-status="active"/);
  assert.match(svg,/<g[^>]*data-code="02"[^>]*data-status="active"/);assert.match(svg,/<g[^>]*data-code="03"[^>]*data-status="inactive"/);assert.match(svg,/<g[^>]*data-code="04"[^>]*data-status="unknown"/);
- assert.equal((svg.match(/<a /g)??[]).length,1);assert.ok(!mapHtml.includes('href="https://adiyaman.denemeparti.example"'));assert.ok(!mapHtml.includes('href="/teskilatlar/'));
+ assert.equal((svg.match(/<a /g)??[]).length,1);assert.ok(!mapHtml.includes('href="https://adiyaman.telifparti.example"'));assert.ok(!mapHtml.includes('href="/teskilatlar/'));
  const filteredMap=await read('/teskilatlar?q=adana');assert.equal(filteredMap.status,200);assert.equal((filteredMap.body.toString().match(/data-filtered="true"/g)??[]).length,80);
  const media=await read('/medya/'+id);assert.equal(media.status,200);assert.equal(media.headers['content-type'],'image/webp');assert.deepEqual(media.body,image);
  const old=await read('/haberler/sentetik-arsiv-1');assert.equal(old.status,200);assert.ok(old.body.toString().includes('Sentetik arsiv 001'));

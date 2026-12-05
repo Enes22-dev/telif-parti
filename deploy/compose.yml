@@ -1,4 +1,4 @@
-name: denemeparti
+name: telifparti
 services:
   proxy:
     image: ${CADDY_IMAGE:-caddy:2-alpine}

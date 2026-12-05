@@ -2,11 +2,11 @@
 export function safeTarget(value: string): boolean {
   if (/[\u0000-\u0020\\]/u.test(value)) return false;
   if (value.startsWith("/") && !value.startsWith("//")) {
-    try { const url = new URL(value, "https://denemeparti.example"); return url.origin === "https://denemeparti.example" && !/%(?:0[0-9a-f]|1[0-9a-f]|7f|5c)/i.test(value); } catch { return false; }
+    try { const url = new URL(value, "https://telifparti.example"); return url.origin === "https://telifparti.example" && !/%(?:0[0-9a-f]|1[0-9a-f]|7f|5c)/i.test(value); } catch { return false; }
   }
   try {
     const url = new URL(value);
-    return url.protocol === "https:" && !url.username && !url.password && !url.port && url.hostname === "www.instagram.com" && url.pathname === "/denemeparti/" && !url.search && !url.hash;
+    return url.protocol === "https:" && !url.username && !url.password && !url.port && url.hostname === "www.instagram.com" && url.pathname === "/telifparti/" && !url.search && !url.hash;
   } catch { return false; }
 }
 

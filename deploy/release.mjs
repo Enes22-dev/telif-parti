@@ -14,7 +14,7 @@ export function releaseFiles(root){
     const name=path.basename(relative);if(excluded.has(name)||(name.startsWith(".env")&&name!==".env.example"))return;
     const full=path.join(root,relative),stat=lstatSync(full);if(stat.isSymbolicLink())throw new Error("Release refuses symlinks/junctions");
     if(stat.isDirectory()){for(const child of readdirSync(full).sort())visit(path.join(relative,child));}
-    else if(stat.isFile()&&(rootFiles.includes(relative)||name===".env.example"||(relative===path.join("deploy","Caddyfile")||relative===path.join("deploy","mail-dns.example.txt")||relative===path.join("deploy","Caddyfile.cloudflare")||relative===path.join("deploy","cem-integrity.service")||relative===path.join("deploy","cem-integrity.timer"))||relative===path.join("apps","web","public",".well-known","security.txt")||relative===path.join("apps","web","public","preview","social-demo.webm")||relative===path.join("apps","web","public","documents","deneme-parti-kvkk.pdf")||extensions.has(path.extname(name)))){if(/[\r\n]/.test(relative))throw new Error("Invalid release path");found.push(relative);}
+    else if(stat.isFile()&&(rootFiles.includes(relative)||name===".env.example"||(relative===path.join("deploy","Caddyfile")||relative===path.join("deploy","mail-dns.example.txt")||relative===path.join("deploy","Caddyfile.cloudflare")||relative===path.join("deploy","cem-integrity.service")||relative===path.join("deploy","cem-integrity.timer"))||relative===path.join("apps","web","public",".well-known","security.txt")||relative===path.join("apps","web","public","preview","social-demo.webm")||relative===path.join("apps","web","public","documents","telif-parti-kvkk.pdf")||extensions.has(path.extname(name)))){if(/[\r\n]/.test(relative))throw new Error("Invalid release path");found.push(relative);}
   }
   for(const name of [...rootFiles,...roots])if(existsSync(path.join(root,name)))visit(name);
   return found.sort();
@@ -22,7 +22,7 @@ export function releaseFiles(root){
 export function createRelease(root){
   const files=releaseFiles(root);if(!files.includes("package-lock.json")||!files.includes(path.join("deploy","compose.yml")))throw new Error("Project source missing");
   const output=path.join(root,"releases");if(existsSync(output)&&lstatSync(output).isSymbolicLink())throw new Error("Invalid release directory");mkdirSync(output,{recursive:true});
-  const name=`denemeparti-${new Date().toISOString().replace(/[-:.]/g,"")}.tar.gz`,archive=path.join(output,name);if(existsSync(archive))throw new Error("Release already exists");
+  const name=`telifparti-${new Date().toISOString().replace(/[-:.]/g,"")}.tar.gz`,archive=path.join(output,name);if(existsSync(archive))throw new Error("Release already exists");
   const temporary=mkdtempSync(path.join(os.tmpdir(),"cem-release-")),stage=path.join(temporary,"source");mkdirSync(stage,{mode:0o755});
   try{
     const entries=[];

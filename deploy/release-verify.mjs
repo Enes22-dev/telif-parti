@@ -25,7 +25,7 @@ export function verifyRelease(root, archivePath) {
   const archive = path.resolve(root, archivePath);
   const name = path.basename(archive);
   const releaseDirectory = path.join(root, "releases");
-  if (path.dirname(archive) !== releaseDirectory || !/^denemeparti-\d{8}T\d{9}Z\.tar\.gz$/.test(name)) reject();
+  if (path.dirname(archive) !== releaseDirectory || !/^telifparti-\d{8}T\d{9}Z\.tar\.gz$/.test(name)) reject();
   if (!lstatSync(releaseDirectory).isDirectory() || lstatSync(releaseDirectory).isSymbolicLink()) reject();
   const bytes = boundedFile(archive, 64 * 1024 * 1024);
   const sha256 = digest(bytes);

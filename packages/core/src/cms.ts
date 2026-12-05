@@ -9,7 +9,7 @@ export { publicUiDefaults,publicNavigationDefaults } from "./ui-defaults";
 const id=z.string().regex(/^[a-z0-9][a-z0-9-]{0,59}$/);
 const text=z.string().trim().min(1).max(8000);
 const blockBase={id};
-export const cmsLinkTargets=["/","/parti-hakkinda","/parti-tuzugu","/parti-yolu","/genel-baskan","/politikalar","/deneme-kadro/myk","/teskilatlar","/haberler","/gundem","/makaleler","/basinda-biz","/iletisim","/katilin","/katilin/uyelik","/katilin/gonulluluk","/katilin/bagis","/belgeler","/arama","https://example.org/deneme-parti"] as const;
+export const cmsLinkTargets=["/","/parti-hakkinda","/parti-tuzugu","/parti-yolu","/genel-baskan","/politikalar","/deneme-kadro/myk","/teskilatlar","/haberler","/gundem","/makaleler","/basinda-biz","/iletisim","/katilin","/katilin/uyelik","/katilin/gonulluluk","/katilin/bagis","/belgeler","/arama","https://example.org/telif-parti"] as const;
 export const blockSchema=z.discriminatedUnion("type",[
   z.object({...blockBase,type:z.literal("heading"),text:text.max(160),level:z.enum(["h2","h3"])}).strict(),
   z.object({...blockBase,type:z.literal("paragraph"),text}).strict(),

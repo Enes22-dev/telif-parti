@@ -36,7 +36,7 @@ export function provinceForHost(host:string|null,codes:string|undefined){
   if(!host||!codes||codes.length>242)return null;
   const enabled=codes.split(",");
   if(enabled.some(code=>!provinces.some(province=>province.code===code))||new Set(enabled).size!==enabled.length)return null;
-  return provinces.find(province=>enabled.includes(province.code)&&host.toLowerCase()===`${province.slug}.denemeparti.example`)??null;
+  return provinces.find(province=>enabled.includes(province.code)&&host.toLowerCase()===`${province.slug}.telifparti.example`)??null;
 }
 export const provinceDirectorySchema=z.array(z.object({code:z.string().refine(value=>provinces.some(province=>province.code===value)),active:z.boolean().nullable(),siteReady:z.boolean()}).strict()).max(81).refine(rows=>new Set(rows.map(row=>row.code)).size===rows.length,"Duplicate province");
 export function districtStatus(value:Organisation,slug:string):boolean|null {const district=value.districts.find(item=>item.slug===slug);return district?effectiveActive(value.active,district.active):null;}

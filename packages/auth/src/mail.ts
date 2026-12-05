@@ -17,7 +17,7 @@ export function createMailer(config:{host:string;port:number;user:string;passwor
     const origin=new URL(adminOrigin);if(origin.protocol!=="https:"||origin.username||origin.password||origin.pathname!=="/"||origin.search||origin.hash)throw new Error("HTTPS admin origin required");
     // Fragment avoids sending token to the initial page URL/log/referrer. Future form posts it.
     const link=new URL("/davet",origin);link.hash=token;
-    const result=await transport.sendMail({from:checked.from,to:email,subject:"Deneme Parti yönetici daveti",text:`Yönetici davetinizi doğrulamak için bu bağlantıyı kullanın. Bağlantıyı paylaşmayın.\n${link.href}\nBu işlem size ait değilse e-postayı dikkate almayın.`});
+    const result=await transport.sendMail({from:checked.from,to:email,subject:"(Telif)-Parti yönetici daveti",text:`Yönetici davetinizi doğrulamak için bu bağlantıyı kullanın. Bağlantıyı paylaşmayın.\n${link.href}\nBu işlem size ait değilse e-postayı dikkate almayın.`});
     if(!smtpAcceptedRecipient(result,email))throw new Error("Invitation recipient was not accepted");
   },close(){transport.close();}};
 }

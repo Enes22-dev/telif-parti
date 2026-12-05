@@ -23,7 +23,7 @@ export function decryptSecret(value:string,key:string,accountId:string):string {
   const parts=value.split(".");if(parts.length!==4||parts[0]!=="v1"||value.length>250)throw new AccessDenied();
   try { const iv=Buffer.from(parts[1],"base64url"),tag=Buffer.from(parts[2],"base64url");if(iv.length!==12||tag.length!==16)throw new AccessDenied();const decipher=createDecipheriv("aes-256-gcm",encryptionKey(key),iv,{authTagLength:16});decipher.setAAD(Buffer.from(`cem:totp:v1:${accountId}`));decipher.setAuthTag(tag);return Buffer.concat([decipher.update(Buffer.from(parts[3],"base64url")),decipher.final()]).toString("utf8"); }catch{throw new AccessDenied();}
 }
-export function enrollmentSecret(email:string) { const secret=generateSecret();return {secret,uri:generateURI({issuer:"Deneme Parti",label:z.string().email().parse(email),secret})}; }
+export function enrollmentSecret(email:string) { const secret=generateSecret();return {secret,uri:generateURI({issuer:"(Telif)-Parti",label:z.string().email().parse(email),secret})}; }
 export async function verifyTotp(secret:string,otp:string,lastStep:number|null,now=new Date()):Promise<number|null> {
   if(!/^\d{6}$/.test(otp))return null;
   const result=await verify({strategy:"totp",secret,token:otp,epoch:Math.floor(now.getTime()/1000),epochTolerance:[30,0],...(lastStep===null?{}:{afterTimeStep:lastStep})});return result.valid&&"epoch" in result?Math.floor(result.epoch/30):null;
