@@ -2,7 +2,7 @@
 
 Next.js, TypeScript ve PostgreSQL ile geliştirilen. çok portallı yönetim, güvenli içerik yayınlama ve duyarlı medya yönetimini bir araya getiren full-stack web platformu.
 
-(Telif)-Parti, kurgusal içerik ve çizimlerle hazırlanmış bir portföy demosudur.
+Bu depo, geliştirmesini tamamladığım bir projenin portföy sürümüdür. Telif ve kullanım haklarına saygı göstermek için projenin özgün adını ve logolarını herkese açık olarak paylaşamıyorum. Bu nedenle çalışmayı (Telif)-Parti adıyla, bu sürüm için hazırladığım kurgusal içerik ve çizimlerle yayımlıyorum.
 
 Bu projede ziyaretçi arayüzünden yönetim paneline, veritabanı yetkilendirmesinden medya işleme hattına kadar uçtan uca bir yapı üzerinde çalıştım. Hedefim, teknik bilgisi sınırlı bir ekibin içerikleri kolayca yönetebildiği. erişim sınırlarının yalnız arayüzde değil, sunucuda ve veritabanında da uygulandığı bir sistem oluşturmaktı.
 
