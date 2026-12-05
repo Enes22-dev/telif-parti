@@ -1,0 +1,8 @@
+[Unit]
+Description=DENEME release integrity check every minute
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=60s
+Persistent=true
+[Install]
+WantedBy=timers.target

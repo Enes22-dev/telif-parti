@@ -1,0 +1,25 @@
+**/node_modules
+**/.next
+**/.turbo
+**/.git
+**/.env
+**/.env.*
+!**/.env.example
+**/*.log
+**/*.tsbuildinfo
+packages/db/generated
+deploy/secrets
+deploy/backups
+deploy/.env
+tasarimlar
+dokumanlar
+gelistirme-kayitlari
+test-results
+playwright-report
+releases
+
+# Local secret stores, private keys, user uploads and transient test output.
+.local-data
+
+# Origin CA certificate/private key stay outside source and build contexts.
+deploy/cloudflare/

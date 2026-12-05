@@ -1,0 +1,11 @@
+[Unit]
+Description=DENEME immutable release integrity verification
+[Service]
+Type=oneshot
+User=root
+EnvironmentFile=/etc/cem-integrity.env
+ExecStart=/usr/bin/node /opt/denemeparti/deploy/container-integrity.mjs verify /opt/denemeparti/deploy ${CEM_INTEGRITY_MANIFEST} ${CEM_INTEGRITY_SHA256}
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true

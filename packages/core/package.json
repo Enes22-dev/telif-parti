@@ -1,0 +1,37 @@
+{
+  "name": "@cem/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./district-map": "./src/district-map.ts",
+    "./public-content": "./src/public-content.ts",
+    "./file-library": "./src/file-library.ts",
+    "./management": "./src/management.ts",
+    ".": "./src/index.ts",
+    "./security": "./src/security.ts",
+    "./cms": "./src/cms.ts",
+    "./organisation": "./src/organisation.ts",
+    "./documents": "./src/documents.ts",
+    "./media": "./src/media.ts",
+    "./social": "./src/social.ts",
+    "./contact": "./src/contact.ts",
+    "./district-directory": "./src/district-directory.ts",
+    "./banners": "./src/banners.ts",
+    "./change-summary": "./src/change-summary.ts",
+    "./media-usage": "./src/media-usage.ts",
+    "./participation-search": "./src/participation-search.ts",
+    "./moderator-scope": "./src/moderator-scope.ts",
+    "./workspace": "./src/workspace.ts",
+    "./data/workspace-defaults.json": "./src/data/workspace-defaults.json",
+    "./applications": "./src/applications.ts",
+    "./editor-security": "./src/editor-security.ts",
+    "./editor-html": "./src/editor-html.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  }
+}

@@ -1,0 +1,8 @@
+import {currentSettingsEditor,editorSettings,managementSettings,cmsMutation,managementActivity} from "../../../lib/setup-service";
+import {workspaceSchema} from "@cem/core/workspace";
+import seed from "@cem/core/data/workspace-defaults.json";
+import {readSetupRequest} from "@cem/auth/http";
+import {z} from "zod";
+const headers={"Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff"};
+export async function GET(){const editor=await currentSettingsEditor();if(!editor)return new Response(null,{status:401,headers});try{const s=editor.mode==="admin"?await managementSettings("central"):await editorSettings();return Response.json({version:s.version,workspace:workspaceSchema.parse((s.settings as {workspace?:unknown}).workspace??seed),audit:editor.mode==="admin"?await managementActivity():[]},{headers});}catch{return new Response(null,{status:403,headers});}}
+export async function POST(request:Request){const editor=await currentSettingsEditor();if(!editor)return new Response(null,{status:401,headers});try{const v=z.object({version:z.number().int().nonnegative(),workspace:workspaceSchema,section:z.string().min(1).max(80)}).strict().parse(await readSetupRequest(request,process.env.CEM_ADMIN_ORIGIN!,2097152)),old=editor.mode==="admin"?await managementSettings("central"):await editorSettings();if(v.version!==old.version)return new Response(null,{status:409,headers});const h=new Headers(request.headers);h.delete("content-length");return cmsMutation("settings",new Request(request.url,{method:"POST",headers:h,body:JSON.stringify({scope:"central",expectedVersion:v.version,settings:{...old.settings,workspace:v.workspace}})}));}catch{return Response.json({error:"Alanları ve yetkinizi kontrol edin."},{status:400,headers});}}

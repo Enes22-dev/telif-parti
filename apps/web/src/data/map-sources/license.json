@@ -1,0 +1,6 @@
+{
+  "license": "Public domain",
+  "termsUrl": "https://www.naturalearthdata.com/about/terms-of-use/",
+  "reviewedAt": "2026-10-22",
+  "notes": "Natural Earth — public domain map data.\nTerms reviewed: 2026-10-22\nhttps://www.naturalearthdata.com/about/terms-of-use/\nUse, modification and commercial publication permitted. No permission or author credit required.\nInternal provenance retained in apps/web/src/data/province-map-provenance.json.\nNo independent legal/cadastral accuracy certification.\n"
+}

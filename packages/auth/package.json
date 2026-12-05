@@ -1,0 +1,33 @@
+{
+  "name": "@cem/auth",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./mail": "./src/mail.ts",
+    "./redis": "./src/redis.ts",
+    "./http": "./src/http.ts",
+    "./proxy": "./src/proxy.ts",
+    "./media-http": "./src/media-http.ts",
+    "./workload": "./src/workload.ts",
+    "./document-http": "./src/document-http.ts",
+    "./security-log": "./src/security-log.ts",
+    "./access": "./src/access.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@redis/client": "6.3.0",
+    "bcryptjs": "3.0.3",
+    "nodemailer": "10.2.1",
+    "otplib": "13.5.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/nodemailer": "8.0.2",
+    "eslint": "10.12.0"
+  }
+}

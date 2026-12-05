@@ -1,0 +1,4 @@
+Contact: https://www.denemeparti.example/iletisim
+Expires: 2027-04-30T20:59:00Z
+Preferred-Languages: tr, en
+Canonical: https://www.denemeparti.example/.well-known/security.txt

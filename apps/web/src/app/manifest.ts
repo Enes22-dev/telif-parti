@@ -1,0 +1,1 @@
+import type {MetadataRoute} from 'next';export default function manifest():MetadataRoute.Manifest{return {name:'Deneme Parti',short_name:'Deneme Parti',lang:'tr',start_url:'/',display:'browser',icons:[{src:'/icon.png',sizes:'256x256',type:'image/png'}]};}

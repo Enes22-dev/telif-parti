@@ -1,0 +1,9 @@
+# Enable only after Origin CA certificate and verified Cloudflare ranges are provisioned.
+services:
+  proxy:
+    environment:
+      CLOUDFLARE_TRUSTED_PROXIES: ${CLOUDFLARE_TRUSTED_PROXIES:?Set verified Cloudflare IPv4 and IPv6 ranges}
+    volumes:
+      - ./Caddyfile.cloudflare:/etc/caddy/Caddyfile:ro
+      - ./cloudflare/origin.crt:/run/cloudflare/origin.crt:ro
+      - ./cloudflare/origin.key:/run/cloudflare/origin.key:ro

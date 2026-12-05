@@ -1,0 +1,4 @@
+import {SiteAnchor} from "./site-link";
+import {getContent} from "../lib/content";
+import {getSocialPosts} from "../lib/social-content";
+export default async function SocialAgenda(){const content=await getContent(),posts=(await getSocialPosts(content.preview)).filter(p=>new Date(p.publishedAt)<=new Date()).sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt));if(!posts.length)return null;return <section className="page-content"><h2>Sosyal Medya</h2><div className="media-gallery">{posts.map(post=><article key={post.platform+post.id}>{post.type==="video"&&post.video?<video controls playsInline preload="none" poster={post.poster} aria-label="Sosyal medya videosu"><source src={post.video}/></video>:<img src={post.poster} alt="" width="900" height="600" loading="lazy"/>}<p>{post.caption}</p><SiteAnchor href={post.href} target="_blank" rel="noopener noreferrer">Gönderiyi gör ↗</SiteAnchor></article>)}</div></section>;}

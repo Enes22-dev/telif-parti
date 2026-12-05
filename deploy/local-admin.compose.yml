@@ -1,0 +1,56 @@
+name: cem-local-admin
+services:
+  postgres:
+    restart: unless-stopped
+    image: postgres:18-bookworm
+    environment:
+      POSTGRES_DB: cem
+      POSTGRES_USER: cem_migrator
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_owner
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    secrets: [db_owner, db_app]
+    ports: ["127.0.0.1:15432:5432"]
+    volumes:
+      - local_postgres:/var/lib/postgresql
+      - ./init-db.sh:/docker-entrypoint-initdb.d/01-runtime.sh:ro
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -h 127.0.0.1 -U cem_migrator -d cem"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+  redis:
+    restart: unless-stopped
+    image: redis:8-alpine
+    command: [sh, -c, 'exec redis-server --port 0 --tls-port 6379 --tls-cert-file /certs/localhost.crt --tls-key-file /certs/localhost.key --tls-ca-cert-file /certs/ca.crt --tls-auth-clients no --appendonly yes --maxmemory 128mb --maxmemory-policy noeviction --requirepass "$$(cat /run/secrets/redis_password)"']
+    secrets: [redis_password]
+    ports: ["127.0.0.1:16379:6379"]
+    volumes:
+      - local_redis:/data
+      - ${CEM_LOCAL_ADMIN_DIR:?Local directory required}/certs/localhost.crt:/certs/localhost.crt:ro
+      - ${CEM_LOCAL_ADMIN_DIR}/certs/localhost.key:/certs/localhost.key:ro
+      - ${CEM_LOCAL_ADMIN_DIR}/certs/ca.crt:/certs/ca.crt:ro
+  mailpit:
+    restart: unless-stopped
+    image: axllent/mailpit:latest
+    environment:
+      MP_SMTP_BIND_ADDR: 0.0.0.0:1025
+      MP_SMTP_TLS_CERT: /certs/localhost.crt
+      MP_SMTP_TLS_KEY: /certs/localhost.key
+      MP_SMTP_REQUIRE_TLS: "true"
+      MP_SMTP_AUTH_FILE: /run/secrets/mail_auth
+      MP_MAX_MESSAGES: "100"
+    secrets: [mail_auth]
+    ports: ["127.0.0.1:465:1025", "127.0.0.1:18025:8025"]
+    volumes:
+      - ${CEM_LOCAL_ADMIN_DIR:?Local directory required}/certs/localhost.crt:/certs/localhost.crt:ro
+      - ${CEM_LOCAL_ADMIN_DIR}/certs/localhost.key:/certs/localhost.key:ro
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+secrets:
+  db_owner: {file: "${CEM_LOCAL_ADMIN_DIR}/db-owner.private"}
+  db_app: {file: "${CEM_LOCAL_ADMIN_DIR}/db-app.private"}
+  redis_password: {file: "${CEM_LOCAL_ADMIN_DIR}/redis.private"}
+  mail_auth: {file: "${CEM_LOCAL_ADMIN_DIR}/mail-auth.private"}
+volumes:
+  local_postgres: {}
+  local_redis: {}

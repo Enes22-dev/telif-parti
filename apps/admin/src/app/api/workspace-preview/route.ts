@@ -1,0 +1,7 @@
+import {readWorkspace,saveWorkspace,uploadWorkspacePdf} from "@cem/db/workspace-store";
+import {BannerRejected} from "@cem/db/banner-store";
+import {bounded,localPreviewAllowed,previewHeaders as headers} from "../../../lib/preview-http";
+import {createWorkloadGate} from "@cem/auth/workload";
+const gate=createWorkloadGate(2);
+export async function GET(){if(!localPreviewAllowed())return new Response(null,{status:404});try{const v=await readWorkspace();return Response.json({version:v.version,workspace:v.workspace,audit:v.audit},{headers});}catch{return Response.json({error:"İçerik okunamadı."},{status:503,headers});}}
+export async function POST(request:Request){if(!localPreviewAllowed())return new Response(null,{status:404});if(request.headers.get("origin")!==new URL(process.env.CEM_ADMIN_ORIGIN!).origin||request.headers.get("sec-fetch-site")==="cross-site")return new Response(null,{status:403,headers});try{return await gate(async()=>{if(new URL(request.url).searchParams.get("upload")==="pdf"){const bytes=await bounded(request,16*1024*1024);return Response.json(await uploadWorkspacePdf(bytes,request.headers.get("content-type")??""),{headers});}if(request.headers.get("content-type")!=="application/json")throw new BannerRejected(415,"JSON bekleniyor.");return Response.json(await saveWorkspace(JSON.parse((await bounded(request,2097152)).toString("utf8"))),{headers});});}catch(e){return Response.json({error:e instanceof BannerRejected?e.message:"Alanları kontrol edin. İşlem tamamlanamadı."},{status:e instanceof BannerRejected?e.status:400,headers});}}

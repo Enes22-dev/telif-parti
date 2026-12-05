@@ -1,0 +1,218 @@
+{
+  "home": {
+    "join": {
+      "desktop": "/images/identity/deneme-kapak.webp",
+      "mobile": "/images/identity/deneme-kapak-mobile.webp"
+    },
+    "slogan": {
+      "desktop": "/images/slogan-hd.webp",
+      "mobile": "/images/slogan-hd-mobile.webp"
+    },
+    "title": "Geleceği Birlikte\nİnşa Edelim",
+    "lead": "Daha adil, güçlü ve birlikte büyüyen bir Türkiye için çalışıyoruz. Sen de bu yolculuğun bir parçası ol.",
+    "joinLabel": "Bize Katılın",
+    "volunteerLabel": "Gönüllülük",
+    "donationLabel": "Bağış"
+  },
+  "pages": {
+    "about": {
+      "title": "Deneme Parti Hakkında",
+      "intro": "Kurgusal uygulama örneği.",
+      "blocks": [],
+      "photo": {
+        "desktop": "/images/chairperson/deneme-kisi-01.webp",
+        "mobile": "/images/chairperson/deneme-kisi-01-mobile.webp"
+      }
+    },
+    "chair": {
+      "title": "Deneme İnsan",
+      "intro": "Kurgusal uygulama örneği.",
+      "blocks": [],
+      "photo": {
+        "desktop": "/images/chairperson/deneme-kisi-01.webp",
+        "mobile": "/images/chairperson/deneme-kisi-01-mobile.webp"
+      }
+    }
+  },
+  "pdfs": {
+    "statute": null,
+    "road": null
+  },
+  "members": [
+    {
+      "id": "deneme-kisi-01",
+      "name": "Deneme İnsan",
+      "role": "Genel Başkan",
+      "label": "Kurucu Parti Yönetimi",
+      "photo": {
+        "desktop": "/images/myk/deneme-kisi-01.webp",
+        "mobile": "/images/myk/deneme-kisi-01.webp"
+      },
+      "active": true,
+      "chair": true
+    },
+    {
+      "id": "deneme-kisi-02",
+      "name": "Deneme İnsan",
+      "role": "Genel Sekreter",
+      "label": "Kurucu Parti Yönetimi",
+      "photo": {
+        "desktop": "/images/myk/deneme-kisi-02.webp",
+        "mobile": "/images/myk/deneme-kisi-02.webp"
+      },
+      "active": true,
+      "chair": false
+    },
+    {
+      "id": "deneme-kisi-03",
+      "name": "Deneme İnsan",
+      "role": "Yüksek Disiplin Kurulu Başkanı",
+      "label": "Kurucu Parti Yönetimi",
+      "photo": {
+        "desktop": "/images/myk/deneme-kisi-03.webp",
+        "mobile": "/images/myk/deneme-kisi-03.webp"
+      },
+      "active": true,
+      "chair": false
+    },
+    {
+      "id": "deneme-kisi-04",
+      "name": "Deneme İnsan",
+      "role": "MYK Üyesi",
+      "label": "Kurucu Parti Yönetimi",
+      "photo": {
+        "desktop": "/images/myk/deneme-kisi-04.webp",
+        "mobile": "/images/myk/deneme-kisi-04.webp"
+      },
+      "active": true,
+      "chair": false
+    },
+    {
+      "id": "deneme-kisi-05",
+      "name": "Deneme İnsan",
+      "role": "MYK Üyesi",
+      "label": "Kurucu Parti Yönetimi",
+      "photo": {
+        "desktop": "/images/myk/deneme-kisi-05.webp",
+        "mobile": "/images/myk/deneme-kisi-05.webp"
+      },
+      "active": true,
+      "chair": false
+    },
+    {
+      "id": "deneme-kisi-06",
+      "name": "Deneme İnsan",
+      "role": "MYK Üyesi",
+      "label": "Kurucu Parti Yönetimi",
+      "photo": {
+        "desktop": "/images/myk/deneme-kisi-06.webp",
+        "mobile": "/images/myk/deneme-kisi-06.webp"
+      },
+      "active": true,
+      "chair": false
+    },
+    {
+      "id": "deneme-kisi-07",
+      "name": "Deneme İnsan",
+      "role": "MYK Üyesi",
+      "label": "Kurucu Parti Yönetimi",
+      "photo": {
+        "desktop": "/images/myk/deneme-kisi-07.webp",
+        "mobile": "/images/myk/deneme-kisi-07.webp"
+      },
+      "active": true,
+      "chair": false
+    },
+    {
+      "id": "deneme-kisi-08",
+      "name": "Deneme İnsan",
+      "role": "MYK Üyesi",
+      "label": "Kurucu Parti Yönetimi",
+      "photo": {
+        "desktop": "/images/myk/deneme-kisi-08.webp",
+        "mobile": "/images/myk/deneme-kisi-08.webp"
+      },
+      "active": true,
+      "chair": false
+    },
+    {
+      "id": "deneme-kisi-09",
+      "name": "Deneme İnsan",
+      "role": "YDK Üyesi",
+      "label": "Kurucu Parti Yönetimi",
+      "photo": {
+        "desktop": "/images/myk/deneme-kisi-09.webp",
+        "mobile": "/images/myk/deneme-kisi-09.webp"
+      },
+      "active": true,
+      "chair": false
+    },
+    {
+      "id": "deneme-kisi-10",
+      "name": "Deneme İnsan",
+      "role": "MYK Üyesi",
+      "label": "Kurucu Parti Yönetimi",
+      "photo": {
+        "desktop": "/images/myk/deneme-kisi-10.webp",
+        "mobile": "/images/myk/deneme-kisi-10.webp"
+      },
+      "active": true,
+      "chair": false
+    },
+    {
+      "id": "deneme-kisi-11",
+      "name": "Deneme İnsan",
+      "role": "MYK Üyesi",
+      "label": "Kurucu Parti Yönetimi",
+      "photo": {
+        "desktop": "/images/myk/deneme-kisi-11.webp",
+        "mobile": "/images/myk/deneme-kisi-11.webp"
+      },
+      "active": true,
+      "chair": false
+    },
+    {
+      "id": "deneme-kisi-12",
+      "name": "Deneme İnsan",
+      "role": "MYK Üyesi",
+      "label": "Kurucu Parti Yönetimi",
+      "photo": {
+        "desktop": "/images/myk/deneme-kisi-12.webp",
+        "mobile": "/images/myk/deneme-kisi-12.webp"
+      },
+      "active": true,
+      "chair": false
+    },
+    {
+      "id": "deneme-kisi-13",
+      "name": "Deneme İnsan",
+      "role": "MYK Üyesi",
+      "label": "Kurucu Parti Yönetimi",
+      "photo": {
+        "desktop": "/images/myk/deneme-kisi-13.webp",
+        "mobile": "/images/myk/deneme-kisi-13.webp"
+      },
+      "active": true,
+      "chair": false
+    }
+  ],
+  "offices": [],
+  "branches": {
+    "women": {
+      "active": false,
+      "members": []
+    },
+    "youth": {
+      "active": false,
+      "members": []
+    }
+  },
+  "stories": [],
+  "contact": [],
+  "settings": {
+    "brand": "Deneme Parti",
+    "donationAccounts": [],
+    "documentsEnabled": false,
+    "social": []
+  }
+}

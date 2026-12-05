@@ -1,0 +1,12 @@
+import {Resolver} from 'node:dns/promises';
+import {pathToFileURL} from 'node:url';
+const hostname=v=>typeof v==='string'&&v.length<=253&&/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(v)&&!v.endsWith('.localhost')&&!v.endsWith('.local');
+export async function checkDomain(domain,selector='',resolver=new Resolver({timeout:3000,tries:1})){
+ if(!hostname(domain)||selector&&!/^[a-z0-9][a-z0-9_-]{0,62}$/.test(selector))throw Error('Valid domain and optional DKIM selector required');
+ async function query(name,type){try{return {status:'observed',records:await resolver.resolve(name,type)};}catch(e){return {status:['ENODATA','ENOTFOUND'].includes(e?.code)?'missing':'unavailable',records:[]};}}
+ const [ns,caa,mx,txt,dmarc,dkim]=await Promise.all([query(domain,'NS'),query(domain,'CAA'),query(domain,'MX'),query(domain,'TXT'),query('_dmarc.'+domain,'TXT'),selector?query(selector+'._domainkey.'+domain,'TXT'):Promise.resolve({status:'not_checked',records:[]})]);
+ const text=r=>r.records.map(parts=>parts.join(''));
+ const spf=text(txt).filter(t=>/^v=spf1(?:\s|$)/i.test(t)),dm=text(dmarc).filter(t=>/^v=DMARC1;/i.test(t));
+ return {domain,authoritativeServers:ns.status==='observed'?ns.records.length:ns.status,certificateAuthorityRestriction:caa.status==='observed'&&caa.records.some(r=>r.issue||r.issuewild)?'observed':caa.status==='observed'?'missing':caa.status,mailRouting:mx.status==='observed'?mx.records.some(r=>r.exchange&&r.exchange!=='.')?'observed':'null_mx':mx.status,spf:spf.length===1?'observed':spf.length>1?'multiple_invalid':txt.status==='unavailable'?'unavailable':'missing',dmarc:dm.length===1?((dm[0].match(/(?:^|;)\s*p=(none|quarantine|reject)(?:\s*;|\s*$)/i)||[])[1]?.toLowerCase()??'invalid'):dm.length>1?'multiple_invalid':dmarc.status==='unavailable'?'unavailable':'missing',dkim:dkim.status==='observed'?text(dkim).some(t=>/\bp=\s*[^;\s]/.test(t))?'key_observed':'missing':dkim.status,dnssec:'not_checked_requires_validating_chain',registrarLock:'requires_registrar_account',waf:'requires_provider_and_origin_bypass_test'};
+}
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){try{if(process.argv.length<3||process.argv.length>4)throw Error();console.log(JSON.stringify(await checkDomain(process.argv[2],process.argv[3]??''),null,2));}catch{console.error('Domain check failed. Usage: node deploy/check-domain.mjs domain.example [dkim-selector]');process.exitCode=1;}}

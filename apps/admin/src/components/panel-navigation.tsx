@@ -1,0 +1,7 @@
+"use client";
+import PanelIcon from "./panel-icon";
+import {useState} from "react";
+import {usePathname,useSearchParams} from "next/navigation";
+import {panelGroups} from "../lib/panel-navigation";
+export default function PanelNavigation(){const [expanded,setExpanded]=useState(false);const pathname=usePathname(),query=useSearchParams();function active(href:string){const url=new URL(href,"https://panel.invalid");return url.pathname===pathname&&(url.searchParams.get("kind")??"")===(query.get("kind")??"")&&(url.searchParams.get("bolum")??"")===(query.get("bolum")??"");}
+return <nav aria-label="Yönetim bölümleri"><button type="button" className="panel-menu-toggle" aria-expanded={expanded} aria-controls="panel-links" onClick={()=>setExpanded(value=>!value)}><PanelIcon name="edit"/>{expanded?"Yönetim menüsünü kapat":"Yönetim menüsünü aç"}</button><div id="panel-links" className="panel-links" data-expanded={expanded}><a href="/yonetim" aria-current={pathname==="/yonetim"?"page":undefined}><PanelIcon name="grid"/>Panel özeti</a>{panelGroups.map(group=><section className="panel-nav-group" key={group.label}><h2><PanelIcon name="edit"/>{group.label}</h2>{group.items.map(item=><a key={item.href} href={item.href} aria-current={active(item.href)?"page":undefined}><PanelIcon name={item.href.includes("icerikler")?"file":item.href.includes("teskilatlar")?"users":item.href.includes("hesap")?"shield":item.href.includes("sosyal")?"link":item.href.includes("gorsel")?"image":"grid"}/>{item.label}</a>)}</section>)}</div></nav>;}

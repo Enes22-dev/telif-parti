@@ -1,0 +1,124 @@
+{
+  email {$ACME_EMAIL}
+  servers {
+    timeouts {
+      read_header 10s
+      read_body 2m
+      write 5m
+      idle 2m
+    }
+    max_header_size 32KB
+  }
+}
+(perimeter) {
+  @privatePaths path /.env /.env.* /.git /.git/* /.local-data/* /deploy/* /dokumanlar/* /gelistirme-kayitlari/* /node_modules/* /packages/* /tests/* /api/internal/*
+  respond @privatePaths 404
+  @privateFiles path_regexp privateFiles (?i)\.(sql|sqlite|db|bak|backup|old|orig|swp|pem|key|pfx|p12|map|php[0-9]*|phtml|asp|aspx|jsp|cgi)(/|$)
+  respond @privateFiles 404
+  @badMethod not method GET HEAD POST PUT PATCH DELETE OPTIONS
+  respond @badMethod 405
+}
+{$PUBLIC_DOMAIN} {$PROVINCE_DOMAINS} {
+  import perimeter
+  encode zstd gzip
+  request_body {
+    max_size 64KB
+  }
+  header {
+    X-Content-Type-Options nosniff
+    X-Frame-Options DENY
+    Referrer-Policy strict-origin-when-cross-origin
+    Strict-Transport-Security "max-age={$HSTS_SECONDS:300}"
+    -Server
+  }
+  reverse_proxy web:3000 {
+    header_up X-Cem-Proxy-Key {$CEM_PROXY_KEY}
+    header_up X-Cem-Client-IP {remote_host}
+  }
+}
+{$ADMIN_DOMAIN} {
+  import perimeter
+  encode zstd gzip
+  @mediaUpload path /api/media
+  request_body @mediaUpload {
+    max_size 52428800
+  }
+  @documentUpload path /api/document-files
+  request_body @documentUpload {
+    max_size 16777216
+  }
+  @ordinary not path /api/media /api/document-files
+  request_body @ordinary {
+    max_size 128KB
+  }
+  header {
+    X-Content-Type-Options nosniff
+    X-Frame-Options DENY
+    Referrer-Policy no-referrer
+    Strict-Transport-Security "max-age={$HSTS_SECONDS:300}"
+    Cache-Control "private, no-store"
+    -Server
+  }
+  reverse_proxy admin:3001 {
+    header_up X-Cem-Proxy-Key {$CEM_PROXY_KEY}
+    header_up X-Cem-Client-IP {remote_host}
+  }
+}
+
+{$AUTHOR_DOMAIN} {
+  import perimeter
+  encode zstd gzip
+  @mediaUpload path /api/media
+  request_body @mediaUpload {
+    max_size 52428800
+  }
+  @documentUpload path /api/document-files
+  request_body @documentUpload {
+    max_size 16777216
+  }
+  @ordinary not path /api/media /api/document-files
+  request_body @ordinary {
+    max_size 128KB
+  }
+  header {
+    X-Content-Type-Options nosniff
+    X-Frame-Options DENY
+    Referrer-Policy no-referrer
+    Strict-Transport-Security "max-age={$HSTS_SECONDS:300}"
+    Cache-Control "private, no-store"
+    -Server
+  }
+  reverse_proxy author:3001 {
+    header_up X-Cem-Proxy-Key {$CEM_PROXY_KEY}
+    header_up X-Cem-Client-IP {remote_host}
+  }
+}
+
+{$MODERATOR_DOMAIN} {
+  import perimeter
+  encode zstd gzip
+  @mediaUpload path /api/media
+  request_body @mediaUpload {
+    max_size 52428800
+  }
+  @documentUpload path /api/document-files
+  request_body @documentUpload {
+    max_size 16777216
+  }
+  @ordinary not path /api/media /api/document-files
+  request_body @ordinary {
+    max_size 128KB
+  }
+  header {
+    X-Content-Type-Options nosniff
+    X-Frame-Options DENY
+    Referrer-Policy no-referrer
+    Strict-Transport-Security "max-age={$HSTS_SECONDS:300}"
+    Cache-Control "private, no-store"
+    -Server
+  }
+  reverse_proxy moderator:3001 {
+    header_up X-Cem-Proxy-Key {$CEM_PROXY_KEY}
+    header_up X-Cem-Client-IP {remote_host}
+  }
+}

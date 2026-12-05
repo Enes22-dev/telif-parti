@@ -1,0 +1,726 @@
+{
+  "preview": true,
+  "brand": "Deneme Parti",
+  "ui": {
+    "districtMap": "İlçe Başkanlıkları Haritası",
+    "districtMapSelect": "Aktif ilçe başkanlığını haritadan seçin.",
+    "provinceMap": "İl Başkanlıkları Haritası",
+    "mapSelect": "Bir ili haritadan veya listeden seçin.",
+    "mapSource": "Harita kaynağı",
+    "mapLicense": "Kullanım koşulları",
+    "archiveOlder": "Daha eski içerikler",
+    "archiveFirst": "İlk sayfaya dön",
+    "archiveUnavailable": "İçerikler şu anda alınamıyor. Daha sonra tekrar deneyin.",
+    "archiveInvalid": "Liste isteği veya başlangıç kaydı geçersiz. İlk sayfadan yeniden başlayın.",
+    "preview": "Deneme Parti",
+    "skip": "İçeriğe geç",
+    "social": "Sosyal Medya",
+    "instagram": "Instagram",
+    "follow": "Instagram’da görüntüle",
+    "socialEmpty": "@denemeparti",
+    "socialNote": "Paylaşım akışı hesap bağlantısı tamamlandığında burada görünecek.",
+    "pause": "Duraklat",
+    "resume": "Devam et",
+    "heroLabel": "DENEME PARTİ",
+    "heroTitle": "Deneme Parti",
+    "heroBody": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+    "heroCta": "Gündemi incele",
+    "highlights": "Deneme Haber",
+    "allNews": "Tüm Haberler",
+    "allDocuments": "Tüm Belgeler",
+    "aboutLabel": "PARTİ HAKKINDA",
+    "policiesLabel": "POLİTİKALAR",
+    "staffLabel": "Deneme Kadro",
+    "news": "Haberler",
+    "agenda": "Gündem",
+    "policy": "Politikalar",
+    "staff": "Kadro",
+    "organizations": "Teşkilatlar",
+    "documents": "Belgeler",
+    "pages": "Sayfalar",
+    "all": "Tümü",
+    "search": "Ara",
+    "searchPlaceholder": "Ne aramak istersiniz?",
+    "clear": "Temizle",
+    "searchLimit": "Arama en fazla 120 karakter olabilir.",
+    "noResults": "Bu arama için sonuç bulunamadı.",
+    "noEntries": "Yayımlanmış içerik henüz bulunmuyor.",
+    "back": "Geri dön",
+    "backList": "Listeye dön",
+    "read": "İncele",
+    "related": "İlgili Belgeler",
+    "principles": "Temel İlkeler",
+    "principlesPending": "Onaylı temel ilkeler yayımlandığında burada yer alacak.",
+    "membership": "Üyelik",
+    "volunteer": "Gönüllülük",
+    "membershipInfo": "Üyelik hakkında bilgi al",
+    "volunteerInfo": "Gönüllülük hakkında bilgi al",
+    "membershipDesc": "Üyelik koşulları ve resmî başvuru süreci hakkında bilgi.",
+    "volunteerDesc": "Gönüllülük ve katkı sunma yolları hakkında bilgi.",
+    "email": "E-posta",
+    "sendEmail": "E-posta gönder",
+    "emailPending": "E-posta bilgisi henüz yayımlanmadı.",
+    "location": "Başkanlık Konumu",
+    "addressPending": "Büro adresi ve konumu henüz yayımlanmadı.",
+    "active": "Aktif",
+    "inactive": "Pasif",
+    "unknown": "Bilgi doğrulanıyor",
+    "provinceSearch": "İl adı veya plaka kodu",
+    "provinceNotice": "Başkanlık bilgileri doğrulandıktan sonra aktif il siteleri buradan açılacak.",
+    "mapPending": "Gerçek il sınırları veri seti bekleniyor.",
+    "mapNote": "Sınırları temsilî çizerek gerçek harita gibi göstermiyoruz.",
+    "districts": "İlçelerimiz",
+    "districtPending": "Onaylı ilçe başkanlığı bilgileri bekleniyor.",
+    "presidentPending": "Başkan bilgisi henüz yayımlanmadı.",
+    "geography": "TEŞKİLATLAR",
+    "docPending": "Yayımlanmış belge bulunmuyor.",
+    "pdf": "Belge",
+    "notFoundTitle": "Sayfa Bulunamadı",
+    "notFoundText": "Aradığınız sayfa mevcut değil veya taşınmış olabilir.",
+    "goHome": "Ana sayfaya dön",
+    "doSearch": "Arama yap",
+    "home": "Ana Sayfa",
+    "footerText": "Deneme Parti",
+    "joinLink": "Bize Katılın",
+    "searchEmpty": "Aramak istediğiniz kelimeleri yazın.",
+    "detailPreview": "Deneme Haber",
+    "office": "Genel Merkez",
+    "searchResults": "Arama Sonuçları",
+    "districtStatus": "Başkanlık durumu doğrulanıyor.",
+    "policyTopics": "Politika başlıklarında ara",
+    "category": "Kategori",
+    "previousNews": "Önceki haber",
+    "nextNews": "Sonraki haber",
+    "provinceNews": "İlin son haberleri",
+    "presidentX": "Başkanın X profili",
+    "provinceBoundary": "İl sınırları",
+    "districtBoundaryPending": "İl dış sınırı gösteriliyor. İlçe sınırları henüz eklenmedi.",
+    "mapAccuracyNotice": "Gösterim amaçlıdır; resmî sınır verisi değildir.",
+    "districtSearch": "İlçelerde ara",
+    "districtSelection": "İlçe seçimi",
+    "districtSchematicNotice": "Özgün seçim şemasıdır; gerçek ilçe sınırlarını göstermez.",
+    "districtSelectionHint": "Bilgilerini görmek istediğiniz ilçeyi seçin.",
+    "aboutChairperson": "Genel Başkan",
+    "aboutChairpersonPhotoPending": "Genel başkan fotoğrafı eklenecek.",
+    "aboutChairpersonDescriptionPending": "Genel başkan açıklaması eklenecek.",
+    "socialPlatformSelect": "Sosyal medya platformu seç",
+    "socialPreviewLabel": "Sosyal Medya",
+    "socialLatest": "Son paylaşımlar",
+    "socialPreviewNote": "Test içerikleri; gerçek hesap paylaşımları değildir.",
+    "socialVideo": "Video",
+    "socialImage": "Görsel",
+    "socialMore": "Devamını gör",
+    "socialConnectionPending": "Şu anda gösterilecek paylaşım bulunmuyor.",
+    "socialExpand": "Akışı büyüt",
+    "socialCollapse": "Küçült",
+    "homeSloganImage": "Slogan görseli",
+    "contactFormLabel": "İletişim",
+    "contactFormHeading": "Bize Ulaşın",
+    "contactFormNote": "Bize Ulaşın",
+    "contactFullName": "Ad Soyad",
+    "contactPhone": "Telefon",
+    "contactProvince": "İl",
+    "contactDistrict": "İlçe",
+    "contactEmail": "E-posta",
+    "contactSubject": "Konu",
+    "contactMessage": "Mesajınız",
+    "contactSend": "Gönder",
+    "contactSelectProvince": "İl seçin",
+    "contactSelectDistrict": "İlçe seçin",
+    "contactPhoneHint": "0 ile başlayan 11 rakam · 0555 222 78 43",
+    "contactPhoneStart": "Telefon numarası 0 ile başlamalıdır.",
+    "contactNotSent": "Gönderim tamamlanamadı.",
+    "homeSloganAlt": "Atatürk portresi, Deneme Parti amblemi ve “Kurtarıcı kendiniz olun” mesajını içeren slogan görseli",
+    "brandMotto": "Sen Ben Yok, BİZ VARIZ",
+    "contactOfficeLabel": "Bizi Ziyaret Edin",
+    "contactMapLink": "Haritada Aç",
+    "aboutChairpersonLink": "Genel Başkan Hakkında",
+    "contactEmailDomainInvalid": "Bu alan adında e-posta alabilen bir posta sunucusu bulunamadı. Adresi kontrol edin.",
+    "contactEmailDomainUnavailable": "E-posta alan adı şu an kontrol edilemiyor. Lütfen yeniden deneyin.",
+    "contactEmailChecking": "E-posta alan adı kontrol ediliyor…",
+    "homeAboutQuestion": "Biz kimiz,\nne için çalışıyoruz?",
+    "homeAboutLead": "Bizi bir araya getiren değerleri ve Türkiye’nin geleceğine dair yaklaşımımızı tanıyın.",
+    "homeAboutCta": "Deneme Parti’yi Keşfedin",
+    "heroPrevious": "Önceki manşet",
+    "heroNext": "Sonraki manşet",
+    "heroSlide": "Manşet",
+    "articlesEmpty": "Henüz yayımlanmış makale bulunmuyor.",
+    "pressEmpty": "Henüz yayımlanmış basın kaydı bulunmuyor.",
+    "pressSourceLabel": "Basın kaynağı",
+    "allCemNews": "Tüm Deneme Haberleri",
+    "homeJoinEyebrow": "Birlikte",
+    "homeJoinTitle": "Geleceği Birlikte\nİnşa Edelim",
+    "homeJoinLead": "Daha adil, güçlü ve birlikte büyüyen bir Türkiye için çalışıyoruz. Sen de bu yolculuğun bir parçası ol.",
+    "homeJoinButton": "Bize Katılın",
+    "donation": "Bağış",
+    "donationInfo": "Bağış Bilgileri",
+    "donationDesc": "Bağışla ilgili bilgilere ulaşın."
+  },
+  "navigation": [
+    {
+      "label": "Anasayfa",
+      "href": "/"
+    },
+    {
+      "label": "Parti",
+      "children": [
+        {
+          "label": "Parti Hakkında",
+          "href": "/parti-hakkinda"
+        },
+        {
+          "label": "Genel Başkan",
+          "href": "/genel-baskan"
+        },
+        {
+          "label": "Parti Tüzüğü",
+          "href": "/parti-tuzugu"
+        },
+        {
+          "label": "Parti Programı",
+          "href": "/parti-yolu"
+        },
+        {
+          "label": "Belgelerimiz",
+          "href": "/belgeler"
+        }
+      ]
+    },
+    {
+      "label": "Deneme Kadro",
+      "children": [
+        {
+          "label": "MYK Kadrosu",
+          "href": "/deneme-kadro/myk"
+        },
+        {
+          "label": "İl / İlçe Başkanlıkları",
+          "href": "/teskilatlar"
+        }
+      ]
+    },
+    {
+      "label": "Deneme Haber",
+      "children": [
+        {
+          "label": "Haberler",
+          "href": "/haberler"
+        },
+        {
+          "label": "Gündem",
+          "href": "/gundem"
+        },
+        {
+          "label": "Makaleler",
+          "href": "/makaleler"
+        },
+        {
+          "label": "Basında Biz",
+          "href": "/basinda-biz"
+        }
+      ]
+    },
+    {
+      "label": "İletişim",
+      "href": "/iletisim"
+    },
+    {
+      "label": "Bize Katılın",
+      "href": "/katilin"
+    }
+  ],
+  "pages": {
+    "parti-hakkinda": {
+      "title": "Deneme Parti",
+      "intro": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "body": [
+        "Deneme Parti, kurgusal bir uygulama örneğidir."
+      ]
+    },
+    "iletisim": {
+      "title": "İletişim",
+      "intro": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "body": [
+        "Deneme Parti, kurgusal bir uygulama örneğidir."
+      ]
+    },
+    "katilin": {
+      "title": "Bize Katılın",
+      "intro": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "body": [
+        "Deneme Parti, kurgusal bir uygulama örneğidir."
+      ]
+    },
+    "uyelik": {
+      "title": "Üyelik Başvurusu",
+      "intro": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "body": [
+        "Deneme Parti, kurgusal bir uygulama örneğidir."
+      ]
+    },
+    "gonulluluk": {
+      "title": "Gönüllü Ol",
+      "intro": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "body": [
+        "Deneme Parti, kurgusal bir uygulama örneğidir."
+      ]
+    },
+    "politikalar": {
+      "title": "Politikalar",
+      "intro": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "body": [
+        "Deneme Parti, kurgusal bir uygulama örneğidir."
+      ]
+    },
+    "haberler": {
+      "title": "Haberler",
+      "intro": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "body": [
+        "Deneme Parti, kurgusal bir uygulama örneğidir."
+      ]
+    },
+    "gundem": {
+      "title": "Gündem",
+      "intro": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "body": [
+        "Deneme Parti, kurgusal bir uygulama örneğidir."
+      ]
+    },
+    "belgeler": {
+      "title": "Belgeler",
+      "intro": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "body": [
+        "Deneme Parti, kurgusal bir uygulama örneğidir."
+      ]
+    },
+    "teskilatlar": {
+      "title": "İl ve İlçe Başkanlıkları",
+      "intro": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "body": [
+        "Deneme Parti, kurgusal bir uygulama örneğidir."
+      ]
+    },
+    "myk": {
+      "title": "Merkez Yürütme Kurulu (MYK)",
+      "intro": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "body": [
+        "Deneme Parti, kurgusal bir uygulama örneğidir."
+      ]
+    },
+    "arama": {
+      "title": "Arama",
+      "intro": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "body": [
+        "Deneme Parti, kurgusal bir uygulama örneğidir."
+      ]
+    },
+    "genel-baskan": {
+      "title": "Deneme İnsan",
+      "intro": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "body": [
+        "Deneme Parti, kurgusal bir uygulama örneğidir."
+      ]
+    },
+    "makaleler": {
+      "title": "Makaleler",
+      "intro": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "body": [
+        "Deneme Parti, kurgusal bir uygulama örneğidir."
+      ]
+    },
+    "basinda-biz": {
+      "title": "Basında Biz",
+      "intro": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "body": [
+        "Deneme Parti, kurgusal bir uygulama örneğidir."
+      ]
+    },
+    "bagis": {
+      "title": "Bağış",
+      "intro": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "body": [
+        "Deneme Parti, kurgusal bir uygulama örneğidir."
+      ]
+    },
+    "parti-tuzugu": {
+      "title": "Parti Tüzüğü",
+      "intro": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "body": [
+        "Deneme Parti, kurgusal bir uygulama örneğidir."
+      ]
+    },
+    "parti-yolu": {
+      "title": "Parti Programı",
+      "intro": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "body": [
+        "Deneme Parti, kurgusal bir uygulama örneğidir."
+      ]
+    }
+  },
+  "entries": [
+    {
+      "slug": "deneme-kisi-01",
+      "title": "Deneme İnsan",
+      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "body": [
+        "Deneme Parti, kurgusal bir uygulama örneğidir."
+      ],
+      "kind": "kisi",
+      "category": "Kurucu Parti Yönetimi",
+      "published": true,
+      "publishedAt": "2026-10-22T09:00:00Z",
+      "image": "portrait",
+      "mediaId": null
+    },
+    {
+      "slug": "deneme-kisi-02",
+      "title": "Deneme İnsan",
+      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "body": [
+        "Deneme Parti, kurgusal bir uygulama örneğidir."
+      ],
+      "kind": "kisi",
+      "category": "Kurucu Parti Yönetimi",
+      "published": true,
+      "publishedAt": "2026-10-22T09:00:00Z",
+      "image": "portrait",
+      "mediaId": null
+    },
+    {
+      "slug": "deneme-kisi-03",
+      "title": "Deneme İnsan",
+      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "body": [
+        "Deneme Parti, kurgusal bir uygulama örneğidir."
+      ],
+      "kind": "kisi",
+      "category": "Kurucu Parti Yönetimi",
+      "published": true,
+      "publishedAt": "2026-10-22T09:00:00Z",
+      "image": "portrait",
+      "mediaId": null
+    },
+    {
+      "slug": "deneme-kisi-04",
+      "title": "Deneme İnsan",
+      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "body": [
+        "Deneme Parti, kurgusal bir uygulama örneğidir."
+      ],
+      "kind": "kisi",
+      "category": "Kurucu Parti Yönetimi",
+      "published": true,
+      "publishedAt": "2026-10-22T09:00:00Z",
+      "image": "portrait",
+      "mediaId": null
+    },
+    {
+      "slug": "deneme-kisi-05",
+      "title": "Deneme İnsan",
+      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "body": [
+        "Deneme Parti, kurgusal bir uygulama örneğidir."
+      ],
+      "kind": "kisi",
+      "category": "Kurucu Parti Yönetimi",
+      "published": true,
+      "publishedAt": "2026-10-22T09:00:00Z",
+      "image": "portrait",
+      "mediaId": null
+    },
+    {
+      "slug": "deneme-kisi-06",
+      "title": "Deneme İnsan",
+      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "body": [
+        "Deneme Parti, kurgusal bir uygulama örneğidir."
+      ],
+      "kind": "kisi",
+      "category": "Kurucu Parti Yönetimi",
+      "published": true,
+      "publishedAt": "2026-10-22T09:00:00Z",
+      "image": "portrait",
+      "mediaId": null
+    },
+    {
+      "slug": "deneme-kisi-07",
+      "title": "Deneme İnsan",
+      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "body": [
+        "Deneme Parti, kurgusal bir uygulama örneğidir."
+      ],
+      "kind": "kisi",
+      "category": "Kurucu Parti Yönetimi",
+      "published": true,
+      "publishedAt": "2026-10-22T09:00:00Z",
+      "image": "portrait",
+      "mediaId": null
+    },
+    {
+      "slug": "deneme-kisi-08",
+      "title": "Deneme İnsan",
+      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "body": [
+        "Deneme Parti, kurgusal bir uygulama örneğidir."
+      ],
+      "kind": "kisi",
+      "category": "Kurucu Parti Yönetimi",
+      "published": true,
+      "publishedAt": "2026-10-22T09:00:00Z",
+      "image": "portrait",
+      "mediaId": null
+    },
+    {
+      "slug": "deneme-kisi-09",
+      "title": "Deneme İnsan",
+      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "body": [
+        "Deneme Parti, kurgusal bir uygulama örneğidir."
+      ],
+      "kind": "kisi",
+      "category": "Kurucu Parti Yönetimi",
+      "published": true,
+      "publishedAt": "2026-10-22T09:00:00Z",
+      "image": "portrait",
+      "mediaId": null
+    },
+    {
+      "slug": "deneme-kisi-10",
+      "title": "Deneme İnsan",
+      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "body": [
+        "Deneme Parti, kurgusal bir uygulama örneğidir."
+      ],
+      "kind": "kisi",
+      "category": "Kurucu Parti Yönetimi",
+      "published": true,
+      "publishedAt": "2026-10-22T09:00:00Z",
+      "image": "portrait",
+      "mediaId": null
+    },
+    {
+      "slug": "deneme-kisi-11",
+      "title": "Deneme İnsan",
+      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "body": [
+        "Deneme Parti, kurgusal bir uygulama örneğidir."
+      ],
+      "kind": "kisi",
+      "category": "Kurucu Parti Yönetimi",
+      "published": true,
+      "publishedAt": "2026-10-22T09:00:00Z",
+      "image": "portrait",
+      "mediaId": null
+    },
+    {
+      "slug": "deneme-kisi-12",
+      "title": "Deneme İnsan",
+      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "body": [
+        "Deneme Parti, kurgusal bir uygulama örneğidir."
+      ],
+      "kind": "kisi",
+      "category": "Kurucu Parti Yönetimi",
+      "published": true,
+      "publishedAt": "2026-10-22T09:00:00Z",
+      "image": "portrait",
+      "mediaId": null
+    },
+    {
+      "slug": "deneme-kisi-13",
+      "title": "Deneme İnsan",
+      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "body": [
+        "Deneme Parti, kurgusal bir uygulama örneğidir."
+      ],
+      "kind": "kisi",
+      "category": "Kurucu Parti Yönetimi",
+      "published": true,
+      "publishedAt": "2026-10-22T09:00:00Z",
+      "image": "portrait",
+      "mediaId": null
+    },
+    {
+      "slug": "deneme-haber-14",
+      "title": "Deneme İçeriği 14",
+      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "body": [
+        "Deneme Parti, kurgusal bir uygulama örneğidir."
+      ],
+      "kind": "haber",
+      "category": "Parti Haberleri",
+      "published": true,
+      "publishedAt": "2026-06-29T09:00:00.000Z",
+      "image": "square",
+      "mediaId": null
+    },
+    {
+      "slug": "deneme-haber-15",
+      "title": "Deneme İçeriği 15",
+      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "body": [
+        "Deneme Parti, kurgusal bir uygulama örneğidir."
+      ],
+      "kind": "haber",
+      "category": "Parti Haberleri",
+      "published": true,
+      "publishedAt": "2026-07-23T09:00:00.000Z",
+      "image": "square",
+      "mediaId": null
+    },
+    {
+      "slug": "deneme-haber-16",
+      "title": "Deneme İçeriği 16",
+      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "body": [
+        "Deneme Parti, kurgusal bir uygulama örneğidir."
+      ],
+      "kind": "haber",
+      "category": "Parti Haberleri",
+      "published": true,
+      "publishedAt": "2026-07-27T09:00:00.000Z",
+      "image": "square",
+      "mediaId": null
+    },
+    {
+      "slug": "deneme-haber-17",
+      "title": "Deneme İçeriği 17",
+      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "body": [
+        "Deneme Parti, kurgusal bir uygulama örneğidir."
+      ],
+      "kind": "haber",
+      "category": "Parti Haberleri",
+      "published": true,
+      "publishedAt": "2026-07-24T09:00:00.000Z",
+      "image": "square",
+      "mediaId": null
+    },
+    {
+      "slug": "deneme-haber-18",
+      "title": "Deneme İçeriği 18",
+      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "body": [
+        "Deneme Parti, kurgusal bir uygulama örneğidir."
+      ],
+      "kind": "haber",
+      "category": "Parti Haberleri",
+      "published": true,
+      "publishedAt": "2026-08-29T09:00:00.000Z",
+      "image": "square",
+      "mediaId": null
+    },
+    {
+      "slug": "deneme-haber-19",
+      "title": "Deneme İçeriği 19",
+      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "body": [
+        "Deneme Parti, kurgusal bir uygulama örneğidir."
+      ],
+      "kind": "haber",
+      "category": "Parti Haberleri",
+      "published": true,
+      "publishedAt": "2026-09-04T09:00:00.000Z",
+      "image": "square",
+      "mediaId": null
+    },
+    {
+      "slug": "deneme-haber-20",
+      "title": "Deneme İçeriği 20",
+      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "body": [
+        "Deneme Parti, kurgusal bir uygulama örneğidir."
+      ],
+      "kind": "haber",
+      "category": "Parti Haberleri",
+      "published": true,
+      "publishedAt": "2026-09-17T09:00:00.000Z",
+      "image": "square",
+      "mediaId": null
+    },
+    {
+      "slug": "deneme-haber-21",
+      "title": "Deneme İçeriği 21",
+      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "body": [
+        "Deneme Parti, kurgusal bir uygulama örneğidir."
+      ],
+      "kind": "haber",
+      "category": "Parti Haberleri",
+      "published": true,
+      "publishedAt": "2026-09-24T09:00:00.000Z",
+      "image": "square",
+      "mediaId": null
+    },
+    {
+      "slug": "deneme-haber-22",
+      "title": "Deneme İçeriği 22",
+      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "body": [
+        "Deneme Parti, kurgusal bir uygulama örneğidir."
+      ],
+      "kind": "haber",
+      "category": "Parti Haberleri",
+      "published": true,
+      "publishedAt": "2026-09-27T09:00:00.000Z",
+      "image": "square",
+      "mediaId": null
+    },
+    {
+      "slug": "deneme-gundem-23",
+      "title": "Deneme İçeriği 23",
+      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "body": [
+        "Deneme Parti, kurgusal bir uygulama örneğidir."
+      ],
+      "kind": "gundem",
+      "category": "Gündem",
+      "image": "square",
+      "mediaId": null,
+      "published": true,
+      "publishedAt": "2026-10-05T09:00:00.000Z"
+    },
+    {
+      "slug": "deneme-gundem-24",
+      "title": "Deneme İçeriği 24",
+      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "body": [
+        "Deneme Parti, kurgusal bir uygulama örneğidir."
+      ],
+      "kind": "gundem",
+      "category": "Gündem",
+      "image": "square",
+      "mediaId": null,
+      "published": true,
+      "publishedAt": "2026-09-12T09:00:00.000Z"
+    },
+    {
+      "slug": "deneme-gundem-25",
+      "title": "Deneme İçeriği 25",
+      "summary": "Deneme Parti, kurgusal bir uygulama örneğidir.",
+      "body": [
+        "Deneme Parti, kurgusal bir uygulama örneğidir."
+      ],
+      "kind": "gundem",
+      "category": "Gündem",
+      "image": "square",
+      "mediaId": null,
+      "published": true,
+      "publishedAt": "2026-09-09T09:00:00.000Z"
+    }
+  ],
+  "documentCategories": [
+    "Tüzük ve Yönetmelikler",
+    "Açıklamalar",
+    "Raporlar",
+    "Diğer"
+  ],
+  "contact": {
+    "email": "iletisim@denemeparti.example",
+    "address": "Deneme Adresi",
+    "offices": []
+  },
+  "features": {
+    "documents": false
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "name": "deneme-parti",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "packageManager": "npm@11.19.1",
+  "engines": {
+    "node": ">=24.22.1 <25",
+    "npm": ">=11 <12"
+  },
+  "scripts": {
+    "dev": "turbo dev",
+    "dev:web": "npm run dev -w @cem/web",
+    "dev:admin": "npm run dev -w @cem/admin",
+    "build": "turbo build",
+    "typecheck": "turbo typecheck",
+    "lint": "turbo lint",
+    "test": "tsx --test tests/core.test.ts tests/auth.test.ts tests/repository.test.ts tests/cms.test.ts tests/deploy.test.ts tests/organisation.test.ts tests/redis.test.ts tests/http.test.ts tests/proxy.test.ts tests/media.test.ts tests/media-http.test.ts tests/workload.test.ts tests/documents.test.ts tests/backup.test.ts tests/document-files.test.ts tests/district.test.ts tests/mail-setup.test.ts tests/admin-lifecycle.test.ts tests/restore.test.ts tests/admin-request.test.ts tests/infrastructure.test.ts tests/management.test.ts tests/health.test.ts tests/file-library.test.ts tests/internal-admin.test.ts tests/public-content.test.ts tests/province-map.test.ts tests/schema-check.test.ts tests/public-deployment.test.ts tests/district-map.test.ts tests/social.test.ts tests/province-boundary-comparison.test.ts tests/district-directory.test.ts tests/social-feed.test.ts tests/contact.test.ts tests/email-domain.test.ts tests/editorial.test.ts tests/document-visibility.test.ts tests/gallery.test.ts tests/branches.test.ts tests/news-locations.test.ts tests/office-location.test.ts tests/donation.test.ts tests/search-geography.test.ts tests/banners.test.ts tests/banner-placement.test.ts tests/workspace.test.ts tests/panel-rls.test.ts tests/inline-text.test.ts tests/video-processing.test.ts tests/media-library.test.ts tests/social-connections.test.ts tests/applications.test.ts tests/public-intake.test.ts tests/form-mail.test.ts tests/forms-deployment.test.ts tests/perimeter.test.ts tests/security-events.test.ts tests/first-admin.test.ts tests/public-site-origin.test.ts tests/editor-security.test.ts tests/social-managed.test.ts tests/editor-extension-security.test.ts tests/panel-security-188.test.ts tests/banner-import.test.ts tests/change-summary.test.ts tests/media-usage.test.ts tests/participation-search.test.ts tests/moderator-scope.test.ts tests/documents-session-198.test.ts",
+    "test:e2e": "playwright test",
+    "db:generate": "npm run generate -w @cem/db",
+    "db:validate": "npm run validate -w @cem/db",
+    "audit:security": "npm audit --audit-level=low",
+    "release:bundle": "node deploy/release.mjs",
+    "release:verify": "node deploy/release-verify.mjs",
+    "admin:check": "node deploy/first-admin.mjs --check",
+    "admin:create": "node deploy/first-admin.mjs --create",
+    "admin:invite": "node deploy/first-admin.mjs --invite",
+    "local:prepare": "node deploy/local-admin.mjs prepare",
+    "local:up": "node deploy/local-admin.mjs up",
+    "local:migrate": "node deploy/local-admin.mjs migrate",
+    "local:admin": "node deploy/local-admin.mjs start-admin",
+    "local:https": "node deploy/local-admin.mjs start-proxy"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.5.13",
+    "@playwright/test": "1.63.0",
+    "@types/sanitize-html": "^2.16.2",
+    "csp_evaluator": "1.1.8",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-plugin-security": "^4.2.1",
+    "tsx": "4.23.15",
+    "turbo": "2.11.7",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.71.0"
+  },
+  "overrides": {
+    "deepmerge-ts": "8.0.2",
+    "mysql2": "3.24.5",
+    "minimatch": "11.0.1"
+  }
+}

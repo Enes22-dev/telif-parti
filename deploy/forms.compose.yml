@@ -1,0 +1,26 @@
+# Explicit opt-in after dedicated role provisioning and delivery tests.
+services:
+  web:
+    networks: [app, data]
+    secrets: [participation_key, proxy_key, redis_password]
+    command: [node, forms-web.mjs]
+    environment:
+      CEM_TURNSTILE_ENABLED: ${CEM_TURNSTILE_ENABLED:-false}
+      CEM_TURNSTILE_SITE_KEY: ${CEM_TURNSTILE_SITE_KEY:-}
+      CEM_TURNSTILE_SECRET: ${CEM_TURNSTILE_SECRET:-}
+      CEM_FORMS_ENABLED: ${CEM_FORMS_ENABLED:-false}
+      CEM_FORMS_DATABASE_URL: ${CEM_FORMS_DATABASE_URL:?Configure dedicated cem_intake database URL}
+      CEM_DB_TRANSPORT: private-compose
+      CEM_REDIS_TRANSPORT: private-compose
+      CEM_FORMS_HOURLY_LIMIT: ${CEM_FORMS_HOURLY_LIMIT:-200}
+      SMTP_HOST: ${SMTP_HOST:?Configure SMTP host}
+      SMTP_PORT: "465"
+      SMTP_USER: ${SMTP_USER:?Configure SMTP user}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:?Configure SMTP password}
+      SMTP_FROM: ${SMTP_FROM:?Configure sender}
+      CEM_FORM_RECEIVER: ${CEM_FORM_RECEIVER:?Configure receiving mailbox}
+
+  migrate:
+    environment:
+      CEM_FORMS_ENABLED: ${CEM_FORMS_ENABLED:-false}
+      CEM_FORMS_DATABASE_URL: ${CEM_FORMS_DATABASE_URL:?Configure dedicated cem_intake database URL}

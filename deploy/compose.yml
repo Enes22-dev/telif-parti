@@ -1,0 +1,193 @@
+name: denemeparti
+services:
+  proxy:
+    image: ${CADDY_IMAGE:-caddy:2-alpine}
+    restart: unless-stopped
+    secrets: [proxy_key]
+    entrypoint: [sh, -c, 'export CEM_PROXY_KEY="$$(cat /run/secrets/proxy_key)"; exec caddy run --config /etc/caddy/Caddyfile --adapter caddyfile']
+    environment:
+      PUBLIC_DOMAIN: ${PUBLIC_DOMAIN:?Configure PUBLIC_DOMAIN}
+      ADMIN_DOMAIN: ${ADMIN_DOMAIN:?Configure ADMIN_DOMAIN}
+      AUTHOR_DOMAIN: ${AUTHOR_DOMAIN:?Configure AUTHOR_DOMAIN}
+      MODERATOR_DOMAIN: ${MODERATOR_DOMAIN:?Configure MODERATOR_DOMAIN}
+      HSTS_SECONDS: ${HSTS_SECONDS:-300}
+      ACME_EMAIL: ${ACME_EMAIL:?Configure ACME_EMAIL}
+      PROVINCE_DOMAINS: ${PROVINCE_DOMAINS:-}
+    ports: ["80:80", "443:443", "443:443/udp"]
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "caddy_data:/data", "caddy_config:/config"]
+    networks: [edge, app]
+    depends_on:
+      web: {condition: service_healthy}
+      admin: {condition: service_healthy}
+  web:
+    image: cem-web:${RELEASE_TAG:-local}
+    read_only: true
+    tmpfs: ["/tmp:rw,noexec,nosuid,size=64m", "/app/apps/web/.next/cache:rw,noexec,nosuid,size=64m"]
+    build: {context: .., dockerfile: deploy/Dockerfile, target: web, args: {NODE_IMAGE: "${NODE_IMAGE:-node:24.22.1-bookworm-slim}"}}
+    restart: unless-stopped
+    init: true
+    environment:
+      CEM_PUBLIC_ORIGIN: https://${PUBLIC_DOMAIN}
+      CEM_ADMIN_ORIGIN: https://${ADMIN_DOMAIN}
+      CEM_CONTENT_ENDPOINT: http://admin:3001/api/public/content
+      CEM_CONTENT_MODE: ${CONTENT_MODE:-live}
+      CEM_TURNSTILE_ENABLED: ${CEM_TURNSTILE_ENABLED:-false}
+      CEM_TURNSTILE_SITE_KEY: ${CEM_TURNSTILE_SITE_KEY:-}
+      CEM_SOCIAL_MANAGED: "true"
+      CEM_HSTS_SECONDS: ${HSTS_SECONDS:-300}
+      CEM_PROVINCE_CODES: ${PROVINCE_CODES:-}
+      CEM_HTTPS_ENABLED: "true"
+    networks: [app]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: [CMD, node, health.mjs, web]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+  admin: &panel_service
+    image: cem-admin:${RELEASE_TAG:-local}
+    read_only: true
+    tmpfs: ["/tmp:rw,noexec,nosuid,size=64m"]
+    build: {context: .., dockerfile: deploy/Dockerfile, target: admin, args: {NODE_IMAGE: "${NODE_IMAGE:-node:24.22.1-bookworm-slim}"}}
+    restart: unless-stopped
+    init: true
+    environment: &panel_environment
+      CEM_ADMIN_ORIGIN: https://${ADMIN_DOMAIN}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: "465"
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      CEM_PANEL_PORTAL: management
+      CEM_PUBLICATION_GUARD: "true"
+      CEM_PANEL_IP_REQUIRED: "true"
+      PANEL_ALLOWED_IPS: ${PANEL_ALLOWED_IPS:-}
+      CEM_ACCESS_REQUIRED: ${ACCESS_REQUIRED:-false}
+      CEM_ACCESS_ISSUER: ${ACCESS_ISSUER:-}
+      CEM_ACCESS_AUD: ${ADMIN_ACCESS_AUD:-}
+      CEM_HSTS_SECONDS: ${HSTS_SECONDS:-300}
+      CEM_HTTPS_ENABLED: "true"
+      CEM_MEDIA_ROOT: /app/media
+      CEM_DOCUMENT_ROOT: /app/documents
+      CEM_ADMIN_DESIGN_PREVIEW: "false"
+      CEM_ADMIN_AUTH_ENABLED: ${ADMIN_AUTH_ENABLED:-false}
+      CEM_DB_TRANSPORT: private-compose
+    volumes: ["media_data:/app/media", "documents_data:/app/documents"]
+    secrets: [db_app, totp_key, participation_key, redis_password, proxy_key, audit_key, social_key, social_db]
+    networks: [app, data]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, node, health.mjs, admin]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+  author:
+    <<: *panel_service
+    environment:
+      <<: *panel_environment
+      CEM_ADMIN_ORIGIN: https://${AUTHOR_DOMAIN}
+      CEM_PANEL_PORTAL: author
+      CEM_ACCESS_AUD: ${AUTHOR_ACCESS_AUD:-}
+  moderator:
+    <<: *panel_service
+    environment:
+      <<: *panel_environment
+      CEM_ADMIN_ORIGIN: https://${MODERATOR_DOMAIN}
+      CEM_PANEL_PORTAL: moderator
+      CEM_ACCESS_AUD: ${MODERATOR_ACCESS_AUD:-}
+  postgres:
+    image: ${POSTGRES_IMAGE:-postgres:18-bookworm}
+    restart: unless-stopped
+    environment: {POSTGRES_DB: cem, POSTGRES_USER: cem_migrator, POSTGRES_PASSWORD_FILE: /run/secrets/db_owner, POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256"}
+    secrets: [db_owner, db_app, social_db]
+    volumes: ["postgres_data:/var/lib/postgresql", "./init-db.sh:/docker-entrypoint-initdb.d/01-runtime.sh:ro"]
+    networks: [data]
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -h 127.0.0.1 -U cem_migrator -d cem"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: ${REDIS_IMAGE:-redis:8-alpine}
+    restart: unless-stopped
+    secrets: [redis_password]
+    command: [sh, -c, 'exec redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy noeviction --requirepass "$$(cat /run/secrets/redis_password)"']
+    volumes: ["redis_data:/data"]
+    networks: [data]
+    healthcheck:
+      test: [CMD-SHELL, 'REDISCLI_AUTH="$$(cat /run/secrets/redis_password)" redis-cli ping | grep -q PONG']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  migrate:
+    image: cem-migrate:${RELEASE_TAG:-local}
+    build: {context: .., dockerfile: deploy/Dockerfile, target: migrate, args: {NODE_IMAGE: "${NODE_IMAGE:-node:24.22.1-bookworm-slim}"}}
+    profiles: [tools]
+    environment: {CEM_DB_TRANSPORT: private-compose}
+    secrets: [db_owner, social_db]
+    networks: [data]
+    depends_on:
+      postgres: {condition: service_healthy}
+  check-admin:
+    image: cem-migrate:${RELEASE_TAG:-local}
+    profiles: [check-tools]
+    entrypoint: [node, deploy/container.mjs, operator, check-admin]
+    environment:
+      CEM_DB_TRANSPORT: private-compose
+      NODE_ENV: production
+      NPM_CONFIG_CACHE: /tmp/npm
+    secrets: [db_app, totp_key, redis_password, proxy_key]
+    networks: [data]
+    read_only: true
+    tmpfs: ["/tmp:rw,noexec,nosuid,size=32m,uid=1000,gid=1000"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+  invite-admin:
+    image: cem-migrate:${RELEASE_TAG:-local}
+    profiles: [mail-tools]
+    entrypoint: [node, deploy/mail-container.mjs]
+    environment:
+      CEM_DB_TRANSPORT: private-compose
+      CEM_ADMIN_ORIGIN: https://${ADMIN_DOMAIN}
+      CEM_ADMIN_AUTH_ENABLED: ${ADMIN_AUTH_ENABLED:-false}
+      NPM_CONFIG_CACHE: /tmp/npm
+    secrets: [db_app, mail_config, smtp_password]
+    networks: [data, edge]
+    read_only: true
+    tmpfs: ["/tmp:rw,noexec,nosuid,size=32m,uid=1000,gid=1000"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    depends_on:
+      postgres: {condition: service_healthy}
+networks:
+  edge: {}
+  app: {}
+  data: {internal: true}
+volumes:
+  documents_data: {}
+  media_data: {}
+  postgres_data: {}
+  redis_data: {}
+  caddy_data: {}
+  caddy_config: {}
+secrets:
+  mail_config: {file: ./secrets/mail_config}
+  smtp_password: {file: ./secrets/smtp_password}
+  proxy_key: {file: ./secrets/proxy_key}
+  db_owner: {file: ./secrets/db_owner}
+  db_app: {file: ./secrets/db_app}
+  totp_key: {file: ./secrets/totp_key}
+  participation_key: {file: ./secrets/participation_key}
+  audit_key: {file: ./secrets/audit_key}
+  social_key: {file: ./secrets/social_key}
+  social_db: {file: ./secrets/social_db}
+  redis_password: {file: ./secrets/redis_password}
+

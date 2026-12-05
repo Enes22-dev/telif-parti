@@ -1,0 +1,51 @@
+{
+  "name": "@cem/db",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./public-content": "./src/public-content.ts",
+    "./file-library": "./src/file-library.ts",
+    "./management": "./src/management.ts",
+    ".": "./src/index.ts",
+    "./client": "./src/client.ts",
+    "./repository": "./src/repository.ts",
+    "./media": "./src/media.ts",
+    "./documents": "./src/documents.ts",
+    "./document-files": "./src/document-files.ts",
+    "./banner-store": "./src/banner-store.ts",
+    "./workspace-store": "./src/workspace-store.ts",
+    "./workspace-pdf": "./src/workspace-pdf.ts",
+    "./private-records": "./src/private-records.ts",
+    "./social-connections": "./src/social-connections.ts",
+    "./public-intake": "./src/public-intake.ts",
+    "./editor-sanitizer": "./src/editor-sanitizer.ts",
+    "./social-api": "./src/social-api.ts",
+    "./social-managed": "./src/social-managed.ts",
+    "./editorial": "./src/editorial.ts",
+    "./panel-security": "./src/panel-security.ts",
+    "./publication": "./src/publication.ts",
+    "./panel-notices": "./src/panel-notices.ts"
+  },
+  "scripts": {
+    "generate": "prisma generate",
+    "validate": "prisma validate",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@cem/auth": "*",
+    "@cem/core": "*",
+    "@prisma/adapter-pg": "7.10.0",
+    "@prisma/client": "7.10.0",
+    "pdf-lib": "^1.17.1",
+    "pg": "8.23.1",
+    "sanitize-html": "2.18.1",
+    "sharp": "0.35.5"
+  },
+  "devDependencies": {
+    "@types/pg": "8.23.1",
+    "eslint": "10.12.0",
+    "prisma": "7.10.0"
+  }
+}

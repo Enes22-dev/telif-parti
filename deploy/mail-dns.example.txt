@@ -1,0 +1,5 @@
+# Templates only. Replace provider placeholders after SMTP sender/domain verification.
+# Root TXT: v=spf1 include:YOUR_SMTP_PROVIDER -all
+# SELECTOR._domainkey TXT: v=DKIM1; k=rsa; p=PROVIDER_PUBLIC_KEY
+# _dmarc TXT: v=DMARC1; p=reject; pct=100; rua=mailto:YOUR_DMARC_REPORT_MAILBOX
+# Never publish placeholders. Test SPF and DKIM alignment on real received mail before reject.

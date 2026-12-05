@@ -1,0 +1,17 @@
+import {z} from "zod";
+export const IMAGE_MAX_BYTES=2*1024*1024;
+export const IMAGE_SOURCE_MAX_BYTES=10*1024*1024;
+export const VIDEO_MAX_BYTES=50*1024*1024;
+export const BANNER_DESKTOP={width:1920,height:900} as const;
+export const BANNER_MOBILE={width:780,height:1040} as const;
+export const bannerTransformSchema=z.object({role:z.enum(["desktop","mobile"]),preset:z.enum(["banner","portrait","slogan"]).optional(),mode:z.enum(["contain","crop"]),x:z.number().min(0).max(100).default(50),y:z.number().min(0).max(100).default(50),zoom:z.number().min(1).max(3).default(1)}).strict();
+export type BannerTransform=z.infer<typeof bannerTransformSchema>;
+export function bannerTarget(input:Pick<BannerTransform,"role"|"preset">){return input.preset==="portrait"?{width:800,height:1000}:input.preset==="slogan"&&input.role==="desktop"?{width:1920,height:738}:input.role==="desktop"?BANNER_DESKTOP:BANNER_MOBILE;}
+export function bannerPlacement(width:number,height:number,input:BannerTransform){const target=bannerTarget(input);if(input.mode==="contain"){const scale=Math.min(target.width/width,target.height/height);return {left:0,top:0,cropWidth:width,cropHeight:height,scale,drawX:(target.width-width*scale)/2,drawY:(target.height-height*scale)/2,...target};}const ratio=target.width/target.height,cropWidth=Math.max(1,Math.floor(Math.min(width,height*ratio)/input.zoom)),cropHeight=Math.max(1,Math.floor(cropWidth/ratio)),left=Math.round((width-cropWidth)*input.x/100),top=Math.round((height-cropHeight)*input.y/100);return {left,top,cropWidth,cropHeight,scale:target.width/cropWidth,drawX:-left*target.width/cropWidth,drawY:-top*target.height/cropHeight,...target};}
+export const bannerMediaUrl=z.string().max(160).regex(/^\/(?:banner-media\/[0-9a-f-]{36}\.webp|medya\/[0-9a-f-]{36}|images\/[a-z0-9\/-]+\.webp)$/);
+export const bannerSchema=z.object({id:z.string().regex(/^[a-z0-9-]{1,60}$/),name:z.string().trim().min(1).max(100),active:z.boolean(),desktop:bannerMediaUrl,mobile:bannerMediaUrl,label:z.string().trim().max(60),title:z.string().trim().max(100),body:z.string().trim().max(220),cta:z.string().trim().max(50),href:z.enum(["/","/parti-hakkinda","/genel-baskan","/deneme-haber","/haberler","/gundem","/katilin","/katilin/bagis","/iletisim"])}).strict();
+export const ACTIVE_BANNER_LIMIT=7;
+export const bannersSchema=z.array(bannerSchema).max(20).superRefine((rows,ctx)=>{if(rows.filter(r=>r.active).length>ACTIVE_BANNER_LIMIT)ctx.addIssue({code:"custom",message:"En fazla 7 banner aktif olabilir. Önce bir bannerı pasife alın."});if(new Set(rows.map(r=>r.id)).size!==rows.length)ctx.addIssue({code:"custom",message:"Banner kimliği tekrarlanamaz."});});
+export const bannerStateSchema=z.object({version:z.number().int().min(0),banners:bannersSchema}).strict();
+export type Banner=z.infer<typeof bannerSchema>;
+export const initialBanners:Banner[]=[{id:"legacy-main",name:"Sen Ben Yok, BİZ VARIZ",active:true,desktop:"/images/hero-deneme.webp",mobile:"/images/hero-deneme-900.webp",label:"Deneme Parti",title:"Sen Ben Yok,\nBİZ VARIZ",body:"Cumhuriyetimizin temel harcı olan sosyal devlet anlayışıyla yola çıktı.",cta:"Gündemi incele",href:"/gundem"},{id:"legacy-test",name:"İkinci manşet",active:true,desktop:"/images/identity/deneme-bayrak.webp",mobile:"/images/identity/deneme-bayrak-mobile.webp",label:"Deneme Parti",title:"Biz kimiz, ne için çalışıyoruz?",body:"",cta:"Parti Hakkında",href:"/parti-hakkinda"}];

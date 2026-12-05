@@ -1,0 +1,3 @@
+import {designPreviewEnabled} from "../../../lib/design-preview";
+import {readBannerFile} from "@cem/db/banner-store";
+export async function GET(_request:Request,{params}:{params:Promise<{file:string}>}){if(!designPreviewEnabled()||process.env.HOSTNAME!=="127.0.0.1"||!process.env.CEM_BANNER_PREVIEW_ROOT)return new Response(null,{status:404});try{const {bytes,media}=await readBannerFile((await params).file);return new Response(new Uint8Array(bytes),{headers:{"Content-Type":media.type==="video"?"video/mp4":"image/webp","Content-Length":String(bytes.length),"X-Content-Type-Options":"nosniff","Cache-Control":"private, no-store"}});}catch{return new Response(null,{status:404});}}

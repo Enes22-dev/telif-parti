@@ -1,0 +1,43 @@
+node_modules/
+.next/
+.turbo/
+.env
+.env.*
+!.env.example
+packages/db/generated/
+test-results/
+playwright-report/
+*.tsbuildinfo
+*.log
+deploy/.env
+deploy/secrets/
+deploy/backups/
+releases/
+
+# Private local media metadata, encryption keys and transient test output.
+.local-data/
+
+# Origin CA certificate/private key stay outside source and build contexts.
+deploy/cloudflare/
+
+# Local credentials, database exports and agent-specific settings.
+*.private
+*.dump
+*.pem
+*.key
+*.p12
+*.pfx
+id_ed25519
+id_rsa
+.codex/
+.agents/
+
+# Local design studies, tests and working/handoff documentation.
+/tasarimlar/
+/tests/
+/dokumanlar/
+/gelistirme-kayitlari/
+/playwright.config.ts
+*.md
+!AGENTS.md
+!README.md

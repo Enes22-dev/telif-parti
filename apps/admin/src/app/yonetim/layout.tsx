@@ -1,0 +1,2 @@
+import {type ReactNode} from "react";import {redirect} from "next/navigation";import {currentPanelAccount} from "../../lib/setup-service";import ManagementShell from "../../components/management-shell";import {PublicSiteProvider} from "../../components/public-site-context";import {publicSiteOrigin} from "../../lib/public-site";
+export default async function ManagementLayout({children}:{children:ReactNode}){if(!await currentPanelAccount())redirect("/");return <PublicSiteProvider origin={publicSiteOrigin()}><ManagementShell>{children}</ManagementShell></PublicSiteProvider>;}

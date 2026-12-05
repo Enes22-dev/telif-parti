@@ -1,0 +1,3 @@
+import {managementActivityPage} from '../../../lib/setup-service';
+export const runtime='nodejs';
+export async function GET(request:Request){const headers={'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'};try{const url=new URL(request.url);if([...url.searchParams.keys()].some(k=>k!=='page')||url.searchParams.getAll('page').length>1)return Response.json({error:'Geçersiz sayfa.'},{status:400,headers});const raw=url.searchParams.get('page')??'1';if(!/^[1-9]\d{0,5}$/.test(raw)||Number(raw)>100000)return Response.json({error:'Geçersiz sayfa.'},{status:400,headers});return Response.json(await managementActivityPage(Number(raw)),{headers});}catch{return Response.json({error:'İşlem geçmişine erişilemiyor.'},{status:403,headers});}}

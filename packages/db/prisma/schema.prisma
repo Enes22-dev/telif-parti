@@ -1,0 +1,265 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated"
+}
+datasource db {
+  provider = "postgresql"
+}
+enum PublicationStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+enum ContentKind {
+  NEWS
+  AGENDA
+  POLICY
+  PERSON
+  DOCUMENT
+  PAGE
+}
+model Content {
+  id          String @id @default(uuid())
+  slug        String
+  kind        ContentKind
+  status      PublicationStatus @default(DRAFT)
+  title       String
+  searchText  String @default("")
+  payload     Json
+  scope       String @default("central")
+  version     Int @default(1)
+  publishedAt DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  @@unique([scope, kind, slug])
+  @@index([scope, status, publishedAt])
+  @@index([scope, status, publishedAt, id])
+  @@index([scope, kind, status, publishedAt, id])
+  @@index([scope, updatedAt, id])
+  @@index([scope, kind, status, updatedAt, id])
+}
+model Province {
+  version    Int @default(1)
+  code       String @id
+  name       String
+  slug       String @unique
+  active     Boolean?
+  siteReady  Boolean @default(false)
+  president  Json?
+  districts  District[]
+}
+model District {
+  version      Int @default(1)
+  id           String @id @default(uuid())
+  provinceCode String
+  province     Province @relation(fields: [provinceCode], references: [code])
+  slug         String
+  name         String
+  active       Boolean?
+  president    Json?
+  @@unique([provinceCode, slug])
+}
+model SiteSettings {
+  scope     String @id
+  payload   Json
+  version   Int @default(1)
+  updatedAt DateTime @updatedAt
+}
+model Media {
+  kind String @default("image")
+  duration Float?
+  id String @id @default(uuid())
+  scope String
+  bytes Int
+  width Int
+  height Int
+  sha256 String
+  uploadedBy String
+  title String?
+  gallery Boolean @default(false)
+  createdAt DateTime @default(now())
+  @@index([scope, createdAt])
+  @@index([scope, gallery])
+  @@index([scope, createdAt, id])
+}
+enum DocumentFileState {
+  PENDING
+  REJECTED
+}
+model DocumentFile {
+  id String @id @default(uuid())
+  scope String @default("central")
+  bytes Int
+  sha256 String
+  state DocumentFileState @default(PENDING)
+  uploadedBy String
+  createdAt DateTime @default(now())
+  @@index([scope, createdAt])
+  @@index([scope, createdAt, id])
+}
+enum PanelRole {
+ ADMIN
+ MODERATOR
+ AUTHOR
+}
+model AdminAccount {
+  role PanelRole @default(ADMIN)
+  id                 String @id @default(uuid())
+  email              String @unique
+  passwordHash       String
+  verifiedAt         DateTime?
+  totpSecretEncrypted String?
+  totpConfirmedAt    DateTime?
+  disabledAt         DateTime?
+  sessions           AdminSession[]
+  grants             AdminGrant[]
+  tokens             AdminToken[]
+  lastTotpStep       Int?
+  createdAt          DateTime @default(now())
+}
+model AdminSession {
+ sourceAddressEncrypted String?
+  portal String @default("management")
+  stepUpAt DateTime?
+  sourceHash String?
+  deviceHash String?
+  tokenHash    String @id
+  accountId    String
+  account      AdminAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  secondFactorAt DateTime?
+  csrfHash     String
+  lastSeenAt   DateTime @default(now())
+  expiresAt    DateTime
+  revokedAt    DateTime?
+  @@index([accountId, expiresAt])
+}
+enum AdminPermission {
+  READ
+  WRITE
+  PUBLISH
+}
+enum AdminTokenPurpose {
+  INVITE
+  RECOVERY
+  ENROLLMENT
+}
+model AdminGrant {
+  accountId String
+  account AdminAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  scope String
+  permission AdminPermission
+  @@id([accountId, scope, permission])
+}
+model AdminToken {
+  tokenHash String @id
+  accountId String
+  account AdminAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  purpose AdminTokenPurpose
+  expiresAt DateTime
+  consumedAt DateTime?
+  secretEncrypted String?
+  @@index([accountId, purpose])
+}
+model AuditEvent {
+ sourceAddressEncrypted String?
+ sourceHash String?
+  id        String @id @default(uuid())
+  actorId   String
+  scope     String
+  action    String
+  recordId  String
+  createdAt DateTime @default(now())
+  @@index([scope, createdAt])
+}
+
+model ParticipationRecord {
+ notification FormDeliveryJob?
+ id String @id @default(uuid())
+ kind String
+ payloadEncrypted String
+ createdAt DateTime @default(now()) @db.Timestamptz(6)
+ @@index([kind, createdAt(sort: Desc), id(sort: Desc)])
+}
+
+model FormDeliveryJob {
+ id String @id
+ kind String
+ state String @default("pending")
+ attempts Int @default(0)
+ lastAttemptAt DateTime? @db.Timestamptz(6)
+ createdAt DateTime @default(now()) @db.Timestamptz(6)
+ application ParticipationRecord @relation(fields: [id], references: [id], onDelete: Cascade)
+ @@index([state, createdAt])
+}
+
+model SocialConnection {
+ platform String @id
+ account String
+ apiVersion String?
+ login String?
+ tokenEncrypted String
+ enabled Boolean @default(true)
+ revision Int @default(dbgenerated("nextval('cem_social_revision'::regclass)"))
+ posts Json @default("[]")
+ status String @default("not-tested")
+ checkedAt DateTime?
+ updatedAt DateTime @updatedAt
+}
+
+model EditorialStory {
+ deletedAt DateTime?
+ id String @id
+ authorId String
+ kind String
+ slug String
+ payload Json
+ published Boolean @default(false)
+ version Int @default(1)
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ @@unique([kind,slug])
+ @@index([authorId,updatedAt])
+}
+model PanelAccessPolicy {
+ id String @id
+ enabled Boolean @default(false)
+ entries Json
+ version Int @default(1)
+ updatedAt DateTime @updatedAt
+}
+
+model SiteRevision {
+ id String @id @default(uuid())
+ scope String
+ version Int
+ payload Json
+ sha256 String
+ actorId String
+ sourceAddressEncrypted String?
+ createdAt DateTime @default(now())
+ @@unique([scope,version])
+}
+model PublicationRequest {
+ id String @id @default(uuid())
+ scope String
+ expectedVersion Int
+ payload Json
+ sha256 String
+ createdBy String
+ state String @default("PENDING")
+ approvedBy String?
+ sourceAddressEncrypted String?
+ createdAt DateTime @default(now())
+ expiresAt DateTime
+}
+model PanelNotice {
+ nextAttemptAt DateTime @default(now())
+ id String @id @default(uuid())
+ accountId String
+ kind String
+ text String
+ dedup String @unique
+ deliveredAt DateTime?
+ attempts Int @default(0)
+ createdAt DateTime @default(now())
+}

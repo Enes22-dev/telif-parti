@@ -1,0 +1,1 @@
+{"$schema":"https://turbo.build/schema.json","tasks":{"build":{"dependsOn":["^build"],"outputs":[".next/**","!.next/cache/**"],"env":["CEM_CONTENT_MODE","CEM_PUBLIC_ORIGIN","CEM_ADMIN_ORIGIN","CEM_HTTPS_ENABLED"]},"dev":{"cache":false,"persistent":true},"typecheck":{"dependsOn":["^typecheck"]},"lint":{},"generate":{"cache":false}}}
